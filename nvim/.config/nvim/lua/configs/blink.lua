@@ -90,7 +90,7 @@ return {
   },
 
   sources = {
-    default = { 'lsp', 'path', 'snippets', 'lazydev' },
+    default = { 'lsp', 'path', 'snippets', 'lazydev', 'conventional_commits' },
     providers = {
       snippets = {
         min_keyword_length = 2,
@@ -110,7 +110,18 @@ return {
         min_keyword_length = 7,
       },
       lazydev = { module = 'lazydev.integrations.blink', score_offset = 5 },
+      providers = {
+        conventional_commits = {
+          name = 'Conventional Commits',
+          module = 'blink-cmp-conventional-commits',
+          enabled = function() return vim.bo.filetype == 'gitcommit' end,
+          ---@module 'blink-cmp-conventional-commits'
+          ---@type blink-cmp-conventional-commits.Options
+          opts = {
+            -- See Configuration section below for available options
+          },
+        },
+      },
     },
-    max_items = 10,
   },
 }

@@ -58,7 +58,7 @@ return {
   },
   {
     'saghen/blink.cmp',
-    dependencies = { 'saghen/blink.lib' },
+    dependencies = { 'saghen/blink.lib', { 'disrupted/blink-cmp-conventional-commits' } },
     opts = require 'configs.blink',
     build = function()
       ---@diagnostic disable-next-line: undefined-field
@@ -410,26 +410,10 @@ return {
     'tpope/vim-fugitive',
     cmd = { 'G', 'Git' },
   },
-
   -- ========================================================================== --
   --                             UI & DIAGNOSTICS                               --
   --             Themes, Status Line, Inline Diagnostics & FastAction           --
   -- ========================================================================== --
-  {
-    'chrisgrieser/nvim-lsp-endhints',
-    event = 'LspAttach',
-    opts = {}, -- required, even if empty
-    config = function()
-      require('lsp-endhints').setup {
-        label = {
-          truncateAtChars = 30,
-          padding = 1,
-          marginLeft = 0,
-          sameKindSeparator = ', ',
-        },
-      }
-    end,
-  },
   {
     'folke/noice.nvim',
     event = 'VeryLazy',
@@ -460,11 +444,9 @@ return {
   {
     'rachartier/tiny-code-action.nvim',
     dependencies = {
-      -- optional picker via telescope
       { 'nvim-telescope/telescope.nvim' },
       -- optional picker via fzf-lua
       { 'ibhagwan/fzf-lua' },
-      -- .. or via snacks
       {
         'folke/snacks.nvim',
         opts = {
