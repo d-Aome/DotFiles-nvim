@@ -102,7 +102,7 @@ return {
         score_offset = 4,
       },
       path = {
-        min_keyword_length = 4,
+        min_keyword_length = 1,
         score_offset = 2,
       },
       buffer = {
@@ -110,16 +110,16 @@ return {
         min_keyword_length = 7,
       },
       lazydev = { module = 'lazydev.integrations.blink', score_offset = 5 },
-      providers = {
-        conventional_commits = {
-          name = 'Conventional Commits',
-          module = 'blink-cmp-conventional-commits',
-          enabled = function() return vim.bo.filetype == 'gitcommit' end,
-          ---@module 'blink-cmp-conventional-commits'
-          ---@type blink-cmp-conventional-commits.Options
-          opts = {
-            -- See Configuration section below for available options
-          },
+      conventional_commits = {
+        name = 'Conventional Commits',
+        module = 'blink-cmp-conventional-commits',
+        enabled = function() return vim.bo.filetype == 'gitcommit' end,
+        ---@module 'blink-cmp-conventional-commits'
+        ---@type blink-cmp-conventional-commits.Options
+        opts = {
+          -- See Configuration section below for available options
+          scopes = true,
+          git_log_count = 500,
         },
       },
     },

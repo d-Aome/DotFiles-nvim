@@ -168,6 +168,7 @@ M.opts = {
       'vendor/',
       'target/',
       'generated/',
+      'thirdparty',
     },
     mappings = {
       n = { ['q'] = require('telescope.actions').close },

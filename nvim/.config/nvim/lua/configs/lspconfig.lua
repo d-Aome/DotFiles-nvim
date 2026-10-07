@@ -58,8 +58,6 @@ for _, lsp in ipairs(default_servers) do
   })
 end
 
--- typescript, javascript, react
-
 vim.lsp.config('volar', {
   on_attach = on_attach,
   on_init = on_init,

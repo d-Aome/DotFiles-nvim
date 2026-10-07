@@ -7,9 +7,7 @@ local ignore_install = { 'rust_analyzer', 'asm_lsp', 'racket_langserver', 'glsl_
 -- Helper function to find if value is in table.
 local function table_contains(table, value)
   for _, v in ipairs(table) do
-    if v == value then
-      return true
-    end
+    if v == value then return true end
   end
   return false
 end
@@ -26,12 +24,11 @@ local all_servers = {
   'ruff',
   'bashls',
   'vue_ls',
+  'jdtls',
 }
 
 for _, s in ipairs(lspconfig.servers) do
-  if not table_contains(ignore_install, s) then
-    table.insert(all_servers, s)
-  end
+  if not table_contains(ignore_install, s) then table.insert(all_servers, s) end
 end
 
 require('mason-lspconfig').setup {

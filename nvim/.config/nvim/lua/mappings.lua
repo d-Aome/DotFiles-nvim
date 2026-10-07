@@ -114,7 +114,7 @@ map('n', 'K', function()
   end
 
   -- Default fallback for code documentation
-  vim.cmd 'Lspsaga hover_doc'
+  require('pretty_hover').hover()
 end, { desc = 'Hover doc (Lspsaga / crates.nvim)' })
 
 vim.keymap.set('n', 'gK', function() require('hover').enter() end, { desc = 'hover.nvim (enter)' })
@@ -133,7 +133,7 @@ vim.keymap.set(
   { desc = 'Next error/warning todo comment' }
 )
 -- -- Git (Neogit) --
-map('n', '<leader>gg', '<cmd>Neogit<cr>', { desc = 'Open Neogit' })
+map('n', '<leader>gg', function() require('neogit').open { kind = 'vsplit' } end, { desc = 'Open Neogit' })
 -- -- Themes (NvChad) --
 map('n', '<leader>th', function() require('nvchad.themes').open {} end, { desc = 'NvChad Themes' })
 

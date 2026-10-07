@@ -68,6 +68,8 @@ local options = {
         '--jsx-single-qoute',
         '--trailing-comma',
         'all',
+        '--print-width',
+        '120',
       },
     },
     ['golines'] = {

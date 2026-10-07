@@ -99,17 +99,21 @@ return {
   },
   {
     'pmizio/typescript-tools.nvim',
+    ft = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
     dependencies = { 'nvim-lua/plenary.nvim', 'neovim/nvim-lspconfig' },
     opts = {},
   },
   {
     'nvim-java/nvim-java',
-    ft = 'java',
-    dependencies = {},
     config = function()
       require('java').setup()
       vim.lsp.enable 'jdtls'
     end,
+  },
+  {
+    'Fildo7525/pretty_hover',
+    event = 'LspAttach',
+    opts = {},
   },
 
   -- ========================================================================== --
