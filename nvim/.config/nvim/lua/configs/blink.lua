@@ -103,7 +103,7 @@ return {
       },
       path = {
         min_keyword_length = 1,
-        score_offset = 2,
+        score_offset = 8,
       },
       buffer = {
         enabled = false,
