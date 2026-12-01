@@ -60,6 +60,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     if client and client.server_capabilities.inlayHintProvider then
       -- Enable the hints for this specific buffer
       vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+      vim.api.nvim_set_hl(0, 'LspInlayHint', { fg = '#b5b0a3' })
     end
   end,
 })
@@ -68,7 +69,6 @@ vim.opt.number = true
 vim.opt.relativenumber = true
 
 local augroup = vim.api.nvim_create_augroup
-local autocmd = vim.api.nvim_create_autocmd
 
 augroup('numbertoggle', { clear = true })
 

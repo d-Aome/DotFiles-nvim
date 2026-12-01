@@ -104,16 +104,6 @@ map('n', 'K', function()
     return
   end
 
-  if vim.bo.filetype == 'c' or vim.bo.filetype == 'cpp' then
-    local cword = vim.fn.expand '<cword>'
-    if cword ~= '' then
-      -- pcall prevents Neovim from throwing an uncaught error if man fails
-      local ok = pcall(vim.cmd, 'vertical Man ' .. cword)
-      if ok then return end
-    end
-  end
-
-  -- Default fallback for code documentation
   require('pretty_hover').hover()
 end, { desc = 'Hover doc (Lspsaga / crates.nvim)' })
 

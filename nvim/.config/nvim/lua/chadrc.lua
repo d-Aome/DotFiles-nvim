@@ -2,7 +2,7 @@
 local M = {}
 
 M.base46 = {
-  theme = 'horizon',
+  theme = 'rosepine',
   transparency = true,
   hl_add = {},
   hl_override = {
@@ -10,10 +10,11 @@ M.base46 = {
       bg = 'NONE',
     },
     Comment = { italic = true },
-    ['@comment'] = { italic = true },
+    ['@comment'] = { italic = true, fg = '#b5b0a3' },
     NormalFloat = { bg = 'black' },
     EndOfBuffer = { bg = 'NONE' }, -- The tildes (~) at the end of the file
     Folded = { bg = 'NONE' }, -- Folded code blocks        FloatBorder = {
+    OilGitIgnore = { fg = '#908caa' },
     BlinkCmpMenu = { bg = 'black', fg = 'white' },
     BlinkCmpMenuBorder = {
       bg = 'black',

@@ -102,8 +102,12 @@ return {
         score_offset = 4,
       },
       path = {
-        min_keyword_length = 1,
-        score_offset = 8,
+        min_keyword_length = 0,
+        score_offset = 0,
+        opts = {
+          get_cwd = function(_) return vim.fn.getcwd() end,
+          ignore_root_slash = true,
+        },
       },
       buffer = {
         enabled = false,

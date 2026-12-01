@@ -4,6 +4,11 @@ return {
   --          Servers, Autocompletion, and Language-Specific Plugins            --
   -- ========================================================================== --
   {
+    'chrisgrieser/nvim-lsp-endhints',
+    event = 'LspAttach',
+    opts = {}, -- required, even if empty
+  },
+  {
     'linux-cultist/venv-selector.nvim',
     dependencies = {
       { 'nvim-telescope/telescope.nvim', version = '*', dependencies = { 'nvim-lua/plenary.nvim' } }, -- optional: you can also use fzf-lua, snacks, mini-pick instead.
@@ -14,13 +19,6 @@ return {
       options = {}, -- plugin-wide options
       search = {}, -- custom search definitions
     },
-  },
-  {
-    'ThePrimeagen/refactoring.nvim',
-    dependencies = {
-      'lewis6991/async.nvim',
-    },
-    lazy = false,
   },
   {
     'neovim/nvim-lspconfig',
@@ -108,6 +106,16 @@ return {
     config = function()
       require('java').setup()
       vim.lsp.enable 'jdtls'
+
+      require('lspconfig').jdlts.setup {
+        settings = {
+          java = {
+            format = {
+              enabled = true,
+            },
+          },
+        },
+      }
     end,
   },
   {
@@ -208,7 +216,9 @@ return {
     keys = require('configs.dap').keys,
     dependencies = {
       'igorlfs/nvim-dap-view',
-      'williamboman/mason.nvim',
+      { 'williamboman/mason.nvim', opts = {
+        path = 'append',
+      } },
       'jay-babu/mason-nvim-dap.nvim',
     },
     config = function() require('configs.dap').core() end,
@@ -477,12 +487,12 @@ return {
     'lukas-reineke/indent-blankline.nvim',
     event = 'User FilePost',
     opts = {
-      indent = { char = '│', highlight = 'IblChar' },
+      indent = { char = '│', highlight = 'IblIndent' },
       scope = {
         char = '│',
         show_start = false,
         show_end = false,
-        highlight = 'IblScopeChar',
+        highlight = 'IblScope',
       },
     },
     config = function(_, opts)
@@ -495,11 +505,6 @@ return {
       dofile(vim.g.base46_cache .. 'blankline')
     end,
   },
-  {
-    'jeangiraldoo/codedocs.nvim',
-    lazy = false,
-    config = function() require('codedocs').setup {} end,
-  },
   { 'wakatime/vim-wakatime', event = 'VeryLazy' },
   {
     'numToStr/Comment.nvim',
@@ -507,7 +512,8 @@ return {
   },
   {
     'folke/which-key.nvim',
-    event = 'VeryLazy',
+    dir = '~/.local/share/nvim/lazy/which-key.nvim',
+    lazy = false,
     keys = { '<leader>', '<c-w>', '"', '\'', '`', 'c', 'v', 'g' },
     cmd = 'WhichKey',
     opts = function() dofile(vim.g.base46_cache .. 'whichkey') end,
@@ -552,19 +558,6 @@ return {
     'chrisgrieser/nvim-early-retirement',
     config = true,
     event = 'VeryLazy',
-  },
-  {
-    'DrKJeff16/boolean-toggle.nvim',
-    opts = {},
-    config = function()
-      require('boolean-toggle').setup {
-        keymaps = {
-          toggle = '<CR>', -- Toggle on ENTER
-          to_false = nil,
-          to_true = nil,
-        },
-      }
-    end,
   },
   -- lazy.nvim
   {

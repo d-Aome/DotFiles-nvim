@@ -20,7 +20,7 @@ local all_servers = {
   'neocmake',
   'html',
   'cssls',
-  'jedi_language_server',
+  'basedpyright',
   'ruff',
   'bashls',
   'vue_ls',
@@ -32,6 +32,8 @@ for _, s in ipairs(lspconfig.servers) do
 end
 
 require('mason-lspconfig').setup {
+  install_root_dir = vim.fn.stdpath 'data'
+    .. (vim.env.CONTAINER_ID and ('/mason-' .. vim.env.CONTAINER_ID) or '/mason'),
   ensure_installed = all_servers,
   automatic_installation = false,
 }

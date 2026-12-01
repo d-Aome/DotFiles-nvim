@@ -51,6 +51,7 @@ local options = {
                 BinPackParameters: true, \
                 DerivePointerAlignment: false,\
                 AllowShortFunctionsOnASingleLine: None,\
+                AllowShortIfStatementsOnASingleLine: AllIfsAndElse, \
                 PointerAlignment: Right }',
       },
     },

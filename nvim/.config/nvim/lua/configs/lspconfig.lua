@@ -1,7 +1,6 @@
 local on_attach = require('nvchad.configs.lspconfig').on_attach
 local on_init = function(_, _bufnr) end
 local capabilities = require('nvchad.configs.lspconfig').capabilities
-
 -- local lspconfig = require("lspconfig") -- pre nvim 0.11
 local lspconfig = require 'nvchad.configs.lspconfig' -- nvim 0.11
 
@@ -32,20 +31,22 @@ lspconfig.servers = {
   'clangd',
   'vue_ls',
   'asm_lsp',
-  'jedi_language_server',
   'racket_langserver',
   'arduino_language_server',
+  'yamlls',
+  'basedpyright',
+  'ruff',
 }
 
 -- list of servers configured with default config.
 local default_servers = {
   'html',
   'cssls',
-  'ruff',
   'gopls',
   'bashls',
   'zls',
   'glsl_analyzer',
+  'taplo',
 }
 
 -- lsps with default config
@@ -73,7 +74,6 @@ vim.lsp.config('clangd', { -- nvim 0.11
   end,
   cmd = {
     'clangd',
-    '--fallback-style=-std=c23',
     '--clang-tidy',
   },
   on_init = on_init,
@@ -145,8 +145,20 @@ vim.lsp.config('neocmake', {
   },
 })
 
--- Jedi lsp servers
-vim.lsp.config('jedi_language_server', {
+vim.lsp.config('basedpyright', {
+  settings = {
+    basedpyright = {
+      disableOrganizeImports = true,
+      analysis = {
+        typeCheckingMode = 'standard',
+        diagnosticSeverityOverrides = {
+          reportUnusedImports = 'none',
+          reportUnusedVariable = 'none',
+          reportUndefinedVariable = 'none',
+        },
+      },
+    },
+  },
   on_attach = on_attach,
   init_options = {
     markupKindPrefered = 'markdown',
@@ -154,21 +166,12 @@ vim.lsp.config('jedi_language_server', {
   capabilities = capabilities,
 })
 
-vim.lsp.config('racket_langserver', {
-  cmd = { 'racket', '--lib', 'racket-langserver' },
-  filetypes = { 'racket', 'scheme' },
-  single_file_support = true,
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
-  diagnostics = {
-    underline = {
-      enabled = false,
-    },
-  },
+vim.lsp.config('ruff', {
+  on_attach = function(client, bufnr)
+    client.server_capabilities.hoverProvider = false
+    on_attach(client, bufnr)
+  end,
 })
-
-vim.lsp.enable 'racket_langserver'
 
 vim.lsp.config('arduino_language_server', {
   cmd = {
@@ -190,4 +193,27 @@ vim.lsp.config('arduino_language_server', {
   },
   on_attach = on_attach,
   on_init = on_init,
+})
+
+vim.lsp.config('yamlls', {
+  settings = {
+    yaml = {
+      schemaStore = { enable = true, url = 'https://schemastore.org' },
+      schemas = {
+        ['https://schemastore.org'] = { 'clangd', 'clang-tidy', 'clang-format' },
+      },
+    },
+  },
+})
+
+vim.lsp.config('taplo', {
+  settings = {
+    eventBetterToml = {
+      schema = {
+        associations = {
+          ['pyproject\\.toml$'] = 'Pyproject',
+        },
+      },
+    },
+  },
 })
