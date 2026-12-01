@@ -36,6 +36,7 @@ return {
   },
   {
     'folke/lazydev.nvim',
+    ft = 'lua',
     opts = {
       library = {
         { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
@@ -103,11 +104,11 @@ return {
   },
   {
     'nvim-java/nvim-java',
+    ft = 'java',
     config = function()
       require('java').setup()
-      vim.lsp.enable 'jdtls'
 
-      require('lspconfig').jdlts.setup {
+      vim.lsp.config('jdtls', {
         settings = {
           java = {
             format = {
@@ -115,7 +116,8 @@ return {
             },
           },
         },
-      }
+      })
+      vim.lsp.enable 'jdtls'
     end,
   },
   {
@@ -179,7 +181,7 @@ return {
   },
   {
     'stevearc/conform.nvim',
-    events = 'BufWritePre',
+    event = 'BufWritePre',
     opts = {},
     config = function() require 'configs.conform' end,
   },
@@ -218,6 +220,8 @@ return {
       'igorlfs/nvim-dap-view',
       { 'williamboman/mason.nvim', opts = {
         path = 'append',
+        install_root_dir = vim.fn.stdpath 'data'
+          .. (vim.env.CONTAINER_ID and ('/mason-' .. vim.env.CONTAINER_ID) or '/mason'),
       } },
       'jay-babu/mason-nvim-dap.nvim',
     },

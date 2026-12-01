@@ -85,4 +85,5 @@ opt.guicursor = 'n-v-c:block-blinkwait700-blinkoff400-blinkon250,i-ci-ve:ver25,r
 local is_windows = vim.fn.has 'win32' ~= 0
 local sep = is_windows and '\\' or '/'
 local delim = is_windows and ';' or ':'
-vim.env.PATH = table.concat({ vim.fn.stdpath 'data', 'mason', 'bin' }, sep) .. delim .. vim.env.PATH
+local mason_dir = vim.env.CONTAINER_ID and ('mason-' .. vim.env.CONTAINER_ID) or 'mason'
+vim.env.PATH = table.concat({ vim.fn.stdpath 'data', mason_dir, 'bin' }, sep) .. delim .. vim.env.PATH

@@ -65,8 +65,8 @@ local options = {
     },
     ['prettier'] = {
       prepend_args = {
-        '--single-qoute',
-        '--jsx-single-qoute',
+        '--single-quote',
+        '--jsx-single-quote',
         '--trailing-comma',
         'all',
         '--print-width',
@@ -80,7 +80,7 @@ local options = {
 
   format_on_save = {
     timeout_ms = 500,
-    lsp_fallback = false,
+    lsp_format = 'never',
   },
 }
 

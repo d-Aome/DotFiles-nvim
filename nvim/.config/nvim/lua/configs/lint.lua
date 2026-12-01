@@ -36,8 +36,6 @@ vim.api.nvim_create_autocmd({ 'BufWritePost', 'BufReadPost', 'InsertLeave' }, {
     mypy.args = vim.deepcopy(original_mypy_args)
     table.insert(mypy.args, '--python-executable')
     table.insert(mypy.args, python_executable)
-
-    require('lint').try_lint()
   end,
 })
 

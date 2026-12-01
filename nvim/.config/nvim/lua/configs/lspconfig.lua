@@ -59,12 +59,6 @@ for _, lsp in ipairs(default_servers) do
   })
 end
 
-vim.lsp.config('volar', {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
-})
-
 -- C/C++
 vim.lsp.config('clangd', { -- nvim 0.11
   on_attach = function(client, bufnr)
@@ -130,7 +124,7 @@ vim.lsp.config('lua_ls', { -- nvim 0.11
 -- asm lsp
 vim.lsp.config('asm_lsp', {
   filetypes = { 'asm', 's', 'S' },
-  root_dir = function(fname) return lspconfig.util.find_git_ancestor(fname) or vim.loop.os_homedir() end,
+  root_markers = { '.git' },
 })
 -- Neocmake with formatting enabled
 vim.lsp.config('neocmake', {
@@ -199,9 +193,6 @@ vim.lsp.config('yamlls', {
   settings = {
     yaml = {
       schemaStore = { enable = true, url = 'https://schemastore.org' },
-      schemas = {
-        ['https://schemastore.org'] = { 'clangd', 'clang-tidy', 'clang-format' },
-      },
     },
   },
 })
@@ -217,3 +208,6 @@ vim.lsp.config('taplo', {
     },
   },
 })
+
+-- servers not installed by mason (mason-lspconfig only enables what it installs)
+vim.lsp.enable { 'asm_lsp', 'racket_langserver', 'glsl_analyzer', 'arduino_language_server' }
