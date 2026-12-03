@@ -218,11 +218,14 @@ return {
     keys = require('configs.dap').keys,
     dependencies = {
       'igorlfs/nvim-dap-view',
-      { 'williamboman/mason.nvim', opts = {
-        path = 'append',
-        install_root_dir = vim.fn.stdpath 'data'
-          .. (vim.env.CONTAINER_ID and ('/mason-' .. vim.env.CONTAINER_ID) or '/mason'),
-      } },
+      {
+        'williamboman/mason.nvim',
+        opts = {
+          path = 'append',
+          install_root_dir = vim.fn.stdpath 'data'
+            .. (vim.env.CONTAINER_ID and ('/mason-' .. vim.env.CONTAINER_ID) or '/mason'),
+        },
+      },
       'jay-babu/mason-nvim-dap.nvim',
     },
     config = function() require('configs.dap').core() end,
