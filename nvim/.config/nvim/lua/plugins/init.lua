@@ -36,6 +36,7 @@ return {
   },
   {
     'folke/lazydev.nvim',
+    ft = 'lua',
     opts = {
       library = {
         { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
@@ -69,7 +70,12 @@ return {
     keys = {
       { '<leader>lf', '<cmd>Lspsaga finder<CR>', desc = 'LSPsaga finder' },
     },
-    config = function() require('lspsaga').setup {} end,
+    config = function()
+      require('lspsaga').setup {
+        lightbulb = { enable = false },
+        symbol_in_winbar = { enable = false },
+      }
+    end,
     dependencies = {
       'nvim-treesitter/nvim-treesitter', -- optional
       'nvim-tree/nvim-web-devicons', -- optional
@@ -103,11 +109,11 @@ return {
   },
   {
     'nvim-java/nvim-java',
+    ft = 'java',
     config = function()
       require('java').setup()
-      vim.lsp.enable 'jdtls'
 
-      require('lspconfig').jdlts.setup {
+      vim.lsp.config('jdtls', {
         settings = {
           java = {
             format = {
@@ -115,7 +121,8 @@ return {
             },
           },
         },
-      }
+      })
+      vim.lsp.enable 'jdtls'
     end,
   },
   {
@@ -179,7 +186,7 @@ return {
   },
   {
     'stevearc/conform.nvim',
-    events = 'BufWritePre',
+    event = 'BufWritePre',
     opts = {},
     config = function() require 'configs.conform' end,
   },
@@ -216,9 +223,14 @@ return {
     keys = require('configs.dap').keys,
     dependencies = {
       'igorlfs/nvim-dap-view',
-      { 'williamboman/mason.nvim', opts = {
-        path = 'append',
-      } },
+      {
+        'williamboman/mason.nvim',
+        opts = {
+          path = 'append',
+          install_root_dir = vim.fn.stdpath 'data'
+            .. (vim.env.CONTAINER_ID and ('/mason-' .. vim.env.CONTAINER_ID) or '/mason'),
+        },
+      },
       'jay-babu/mason-nvim-dap.nvim',
     },
     config = function() require('configs.dap').core() end,

@@ -85,3 +85,8 @@ autocmd({ 'BufLeave', 'FocusLost', 'InsertEnter', 'CmdlineEnter' }, {
     if vim.opt.nu:get() then vim.opt.relativenumber = false end
   end,
 })
+
+vim.api.nvim_create_user_command('VMan', function(opts) vim.cmd('vert Man ' .. opts.args) end, {
+  nargs = '*',
+  complete = function(arg_lead, cmd_line) return require('man').man_complete(arg_lead, cmd_line) end,
+})

@@ -17,7 +17,6 @@ local prettier_filetypes = {
 local formatters_by_ft_table = {
   lua = { 'stylua' },
   python = { 'ruff_format' },
-  c_cpp = { 'clang-format' },
   c = { 'clang-format' },
   cpp = { 'clang-format' },
   go = { 'goimports', 'gofumpt', 'golines' },
@@ -65,8 +64,8 @@ local options = {
     },
     ['prettier'] = {
       prepend_args = {
-        '--single-qoute',
-        '--jsx-single-qoute',
+        '--single-quote',
+        '--jsx-single-quote',
         '--trailing-comma',
         'all',
         '--print-width',
@@ -80,7 +79,7 @@ local options = {
 
   format_on_save = {
     timeout_ms = 500,
-    lsp_fallback = false,
+    lsp_format = 'never',
   },
 }
 

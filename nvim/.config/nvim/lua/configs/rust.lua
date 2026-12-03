@@ -3,7 +3,7 @@ local M = {}
 -- Change this to just return the table. Do not set vim.g.rustaceanvim directly here!
 
 M.setup = function()
-  local extension_path = require('mason.settings').current.install_root_dir .. '/extensions/'
+  local extension_path = require('mason.settings').current.install_root_dir .. '/packages/codelldb/extension/'
   local codelldb_path = extension_path .. 'adapter/codelldb'
 
   ---@type rustaceanvim.Opts

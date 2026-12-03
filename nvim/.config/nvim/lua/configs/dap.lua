@@ -10,10 +10,13 @@ M.core = function()
   require('mason-nvim-dap').setup {
     automatic_installation = true,
     handlers = {},
-    ensure_installed = {
+    ensure_installed = vim.env.CONTAINER_ID and {
+      'codelldb',
+      'delve',
+    } or {
+      'codelldb',
       'delve',
       'debugpy',
-      'codelldb',
       'js-debug-adapter',
     },
   }
@@ -42,7 +45,7 @@ M.core = function()
     type = 'server',
     port = '${port}',
     executable = {
-      command = vim.fn.stdpath 'data' .. '/mason/bin/codelldb',
+      command = require('mason.settings').current.install_root_dir .. '/bin/codelldb',
       args = { '--port', '${port}' },
     },
   }
@@ -67,7 +70,7 @@ end
 -- 2. Python Setup
 -- ========================================== --
 M.python = function()
-  local python_path = vim.fn.stdpath 'data' .. '/mason/packages/debugpy/venv/bin/python'
+  local python_path = require('mason.settings').current.install_root_dir .. '/packages/debugpy/venv/bin/python'
   require('dap-python').setup(python_path)
 
   vim.keymap.set(
