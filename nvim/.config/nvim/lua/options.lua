@@ -81,6 +81,8 @@ o.tabstop = 4
 o.shiftwidth = 4
 o.expandtab = true
 
+g.c_syntax_for_h = 1
+
 opt.guicursor = 'n-v-c:block-blinkwait700-blinkoff400-blinkon250,i-ci-ve:ver25,r-cr:hor20,o:hor50'
 local is_windows = vim.fn.has 'win32' ~= 0
 local sep = is_windows and '\\' or '/'

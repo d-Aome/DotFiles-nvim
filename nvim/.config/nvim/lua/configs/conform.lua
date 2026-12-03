@@ -17,7 +17,6 @@ local prettier_filetypes = {
 local formatters_by_ft_table = {
   lua = { 'stylua' },
   python = { 'ruff_format' },
-  c_cpp = { 'clang-format' },
   c = { 'clang-format' },
   cpp = { 'clang-format' },
   go = { 'goimports', 'gofumpt', 'golines' },

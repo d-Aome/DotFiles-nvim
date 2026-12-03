@@ -10,10 +10,13 @@ M.core = function()
   require('mason-nvim-dap').setup {
     automatic_installation = true,
     handlers = {},
-    ensure_installed = {
+    ensure_installed = vim.env.CONTAINER_ID and {
+      'codelldb',
+      'delve',
+    } or {
+      'codelldb',
       'delve',
       'debugpy',
-      'codelldb',
       'js-debug-adapter',
     },
   }

@@ -192,7 +192,13 @@ vim.lsp.config('arduino_language_server', {
 vim.lsp.config('yamlls', {
   settings = {
     yaml = {
-      schemaStore = { enable = true, url = 'https://schemastore.org' },
+      schemaStore = { enable = true, url = 'https://schemastore.org/api/json/catalog.json' },
+    },
+    schemas = {
+      ['https://schemastore.org/clangd.json'] = {
+        '.clangd',
+        'clangd/config.yaml',
+      },
     },
   },
 })
