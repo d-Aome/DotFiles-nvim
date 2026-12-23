@@ -15,7 +15,7 @@ return {
       search = {}, -- custom search definitions
     },
   },
-{ 'b0o/schemastore.nvim' },
+  { 'b0o/schemastore.nvim' },
   {
     'neovim/nvim-lspconfig',
     event = { 'BufReadPre', 'BufNewFile' },
@@ -133,6 +133,7 @@ return {
   -- ========================================================================== --
   {
     'nvim-treesitter/nvim-treesitter',
+    commit = 'd3b72927d068ca6d30a7e2abf2eea660a14414a9',
     dependencies = {
       { 'nvim-treesitter/nvim-treesitter-textobjects', branch = 'main', lazy = true },
       'HiPhish/rainbow-delimiters.nvim',

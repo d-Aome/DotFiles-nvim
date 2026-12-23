@@ -56,8 +56,6 @@ M.opts = {
   },
 }
 
-M.setup = function(_, opts)
-  require('nvim-treesitter.config').setup(opts)
-end
+M.setup = function(_, opts) require('nvim-treesitter.config').setup(opts) end
 
 return M

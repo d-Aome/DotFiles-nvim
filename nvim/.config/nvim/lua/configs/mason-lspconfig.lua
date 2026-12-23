@@ -26,7 +26,6 @@ local all_servers = {
   'ruff',
   'bashls',
   'vue_ls',
-  'jdtls',
   'bacon_ls',
 }
 
