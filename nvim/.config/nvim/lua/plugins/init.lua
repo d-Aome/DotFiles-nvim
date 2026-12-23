@@ -374,10 +374,22 @@ return {
   },
   { 'wakatime/vim-wakatime', event = 'VeryLazy' },
   {
-    'folke/which-key.nvim',
+    -- Fork of folke/which-key.nvim that fixes <C-o> in insert mode, so <C-o>gUiw isn't typed as text
+    'd-Aome/which-key.nvim',
     event = 'VeryLazy',
     cmd = 'WhichKey',
-    config = function() require('configs.which-key').setup() end,
+    opts = {
+      -- This registers the group names so the menu shows "+Find", "+Git", etc.
+      spec = {
+        { '<leader>c', group = 'Code / LSP' },
+        { '<leader>f', group = 'Find (Telescope)' },
+        { '<leader>g', group = 'Git' },
+        { '<leader>n', group = 'Notifications / Neogen' },
+        { '<leader>t', group = 'Toggle / Themes' },
+        { '<leader>w', group = 'Window / WhichKey' },
+        { '<leader>x', group = 'Diagnostics (Trouble)' },
+      },
+    },
   },
   { 'nmac427/guess-indent.nvim', event = 'VeryLazy', config = function() require 'configs.guess-indent' end },
   {
