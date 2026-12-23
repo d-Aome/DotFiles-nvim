@@ -377,18 +377,7 @@ return {
     'folke/which-key.nvim',
     event = 'VeryLazy',
     cmd = 'WhichKey',
-    opts = {
-      -- This registers the group names so the menu shows "+Find", "+Git", etc.
-      spec = {
-        { '<leader>c', group = 'Code / LSP' },
-        { '<leader>f', group = 'Find (Telescope)' },
-        { '<leader>g', group = 'Git' },
-        { '<leader>n', group = 'Notifications / Neogen' },
-        { '<leader>t', group = 'Toggle / Themes' },
-        { '<leader>w', group = 'Window / WhichKey' },
-        { '<leader>x', group = 'Diagnostics (Trouble)' },
-      },
-    },
+    config = function() require('configs.which-key').setup() end,
   },
   { 'nmac427/guess-indent.nvim', event = 'VeryLazy', config = function() require 'configs.guess-indent' end },
   {
