@@ -13,6 +13,11 @@ require('rose-pine').setup {
     OilGitIgnore = { fg = '#908caa' },
     BlinkCmpMenu = { bg = '#000000', fg = '#ffffff' },
     BlinkCmpMenuBorder = { bg = '#000000' },
+    NotifyERRORBody = { fg = 'text', bg = 'NONE' },
+    NotifyWARNBody = { fg = 'text', bg = 'NONE' },
+    NotifyINFOBody = { fg = 'text', bg = 'NONE' },
+    NotifyDEBUGBody = { fg = 'text', bg = 'NONE' },
+    NotifyTRACEBody = { fg = 'text', bg = 'NONE' },
   },
 }
 vim.cmd.colorscheme 'rose-pine'
