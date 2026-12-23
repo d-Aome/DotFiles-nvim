@@ -5,6 +5,7 @@ local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
 -- ========================================================================== --
 --                             CORE KEYBINDINGS                               --
 -- ========================================================================== --
+map('i', '<C-o>', function() require('configs.ctrl-o').press() end, { desc = 'Run one normal mode command on the previous character' })
 map('n', '<leader>ra', vim.lsp.buf.rename, { desc = 'LSP rename' })
 map('t', '<ESC>', '<C-\\><C-n>')
 map('c', '<ESC>', '<C-c>')
@@ -137,11 +138,6 @@ for _, op in ipairs { 'gU', 'gu', 'g~' } do
   for _, obj in ipairs { 'iw', 'aw', 'iW', 'aW' } do
     vim.keymap.set('n', op .. obj, function()
       local pos = vim.api.nvim_win_get_cursor(0)
-      -- <C-o> in insert mode leaves the cursor just past the word being typed, so step back onto it
-      if vim.api.nvim_get_mode().mode == 'niI' and pos[2] > 0 then
-        local under_cursor = vim.fn.matchstr(vim.api.nvim_get_current_line(), '\\%' .. pos[2] + 1 .. 'c.')
-        if vim.fn.match(under_cursor, '\\k') == -1 then vim.cmd 'normal! h' end
-      end
       vim.cmd('normal! ' .. op .. obj)
       vim.api.nvim_win_set_cursor(0, pos)
     end)
