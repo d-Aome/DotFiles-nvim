@@ -73,3 +73,25 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.opt_local.softtabstop = 0 -- 0 = don't mix spaces in when you press <Tab>
   end,
 })
+
+-- Clear the command line a few seconds after running a : command, so the old command or
+-- message doesn't stay there. :messages still has the messages
+local clear_after_ms = 5000
+local clear_timer = assert(vim.uv.new_timer())
+
+autocmd('CmdlineLeave', {
+  group = augroup('clear_cmdline', { clear = true }),
+  pattern = ':',
+  callback = function()
+    -- Restarts the countdown if it is already running
+    clear_timer:start(
+      clear_after_ms,
+      0,
+      vim.schedule_wrap(function()
+        -- Leave it alone while typing a command or answering a prompt
+        if vim.api.nvim_get_mode().mode:find '^[cr]' then return end
+        vim.api.nvim_echo({ { '' } }, false, {})
+      end)
+    )
+  end,
+})
