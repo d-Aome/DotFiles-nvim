@@ -356,9 +356,9 @@ return {
   },
   {
     'lucaSartore/fastspell.nvim',
-    event = { 'BufReadPost', 'BufNewFile' },
+    ft = require('configs.fastspell').filetypes,
     build = { 'sh', 'lua/scripts/install.sh' },
-    config = function() require 'configs.fastspell' end,
+    config = function() require('configs.fastspell').setup() end,
   },
   {
     'lukas-reineke/indent-blankline.nvim',

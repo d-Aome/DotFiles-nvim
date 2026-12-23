@@ -185,6 +185,9 @@ map('n', ',v', '<cmd>VenvSelect<cr>', { desc = 'Python: Select venv' })
 map('n', '<leader>lf', '<cmd>Lspsaga finder<CR>', { desc = 'LSPsaga finder' })
 map('n', '<leader>ec', '<cmd>RustLsp explainError cycle<CR>', { desc = 'Rust: Explain Error (Cycle)' })
 
+-- -- Spell check --
+map('n', '<leader>tw', function() require('configs.fastspell').toggle() end, { desc = 'Toggle Spell Check' })
+
 -- -- Neogen --
 map('n', '<leader>nf', function() require('neogen').generate() end, { desc = 'Neogen: annotate function' })
 map('n', '<leader>nc', function() require('neogen').generate { type = 'class' } end, { desc = 'Neogen: annotate class' })

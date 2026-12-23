@@ -135,7 +135,7 @@ Only needed for the languages or features you use.
 
 | For | Install |
 | --- | --- |
-| Rust | [rustup](https://rustup.rs/), then `rustup component add rust-analyzer clippy`, and `cargo install bacon lspmux`. The config connects to lspmux on `127.0.0.1:27631`, so `lspmux server` must be running |
+| Rust | [rustup](https://rustup.rs/), then `rustup component add rust-analyzer clippy`, and `cargo install lspmux`. The config connects to lspmux on `127.0.0.1:27631`, so `lspmux server` must be running |
 | JavaScript/TypeScript | TypeScript in the project, or `npm install -g typescript` |
 | JavaScript/TypeScript debugging | vscode-js-debug in your home folder, see below |
 | C/C++ | `clang-format` for formatting, and `cmake` (includes `ctest`) for CMake projects |
@@ -222,6 +222,7 @@ Leader is `Space`.
 | `<leader>fm` | Format |
 | `<leader>ca` | Code action |
 | `<leader>xx` | Diagnostics |
+| `<leader>tw` | Turn spell check on or off for this file. On by default in Markdown, text and commit messages |
 | `<F5>` / `<leader>b` | Debug: start / breakpoint |
 | `<leader>tr` | Run nearest test |
 

@@ -133,7 +133,7 @@ vim.lsp.config('bacon_ls', {
   on_init = on_init,
   settings = {
     bacon_ls = {
-      backend = 'bacon',
+      backend = 'cargo',
       cargo = {
         command = 'clippy',
         allTargets = false,
