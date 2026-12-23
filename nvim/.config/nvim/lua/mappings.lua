@@ -5,23 +5,6 @@ local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
 -- ========================================================================== --
 --                             CORE KEYBINDINGS                               --
 -- ========================================================================== --
-map('i', '<C-o>', function()
-  local pos = vim.api.nvim_win_get_cursor(0)
-  local row, col = pos[1], pos[2]
-
-  -- Move left 1 character before running the <C-o> command
-  if col > 0 then vim.api.nvim_win_set_cursor(0, { row, col - 1 }) end
-
-  -- Prompt for the Normal mode command (e.g., gUiw, x, dw)
-  -- Alternatively, return "<C-o>" and restore position via an InsertEnter autocmd
-  vim.api.nvim_create_autocmd('InsertEnter', {
-    once = true,
-    callback = function() pcall(vim.api.nvim_win_set_cursor, 0, { row, col }) end,
-  })
-
-  return '<C-o>'
-end, { expr = true, desc = 'Ctrl-O on previous char and restore cursor' })
-
 map('n', '<leader>ra', vim.lsp.buf.rename, { desc = 'LSP rename' })
 map('t', '<ESC>', '<C-\\><C-n>')
 map('c', '<ESC>', '<C-c>')
@@ -154,6 +137,11 @@ for _, op in ipairs { 'gU', 'gu', 'g~' } do
   for _, obj in ipairs { 'iw', 'aw', 'iW', 'aW' } do
     vim.keymap.set('n', op .. obj, function()
       local pos = vim.api.nvim_win_get_cursor(0)
+      -- <C-o> in insert mode leaves the cursor just past the word being typed, so step back onto it
+      if vim.api.nvim_get_mode().mode == 'niI' and pos[2] > 0 then
+        local under_cursor = vim.fn.matchstr(vim.api.nvim_get_current_line(), '\\%' .. pos[2] + 1 .. 'c.')
+        if vim.fn.match(under_cursor, '\\k') == -1 then vim.cmd 'normal! h' end
+      end
       vim.cmd('normal! ' .. op .. obj)
       vim.api.nvim_win_set_cursor(0, pos)
     end)

@@ -374,7 +374,8 @@ return {
   },
   { 'wakatime/vim-wakatime', event = 'VeryLazy' },
   {
-    'folke/which-key.nvim',
+    -- Fork of folke/which-key.nvim that fixes <C-o> in insert mode, so <C-o>gUiw isn't typed as text
+    'd-Aome/which-key.nvim',
     event = 'VeryLazy',
     cmd = 'WhichKey',
     opts = {
