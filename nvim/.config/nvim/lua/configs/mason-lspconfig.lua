@@ -1,8 +1,6 @@
--- local lspconfig = package.loaded["lspconfig"] -- pre nvim 0.11
-local lspconfig = require 'nvchad.configs.lspconfig' -- nvim 0.11
-
 -- List of servers to ignore during install
-local ignore_install = { 'rust_analyzer', 'asm_lsp', 'racket_langserver', 'glsl_analyzer' }
+-- (rustaceanvim starts rust_analyzer itself)
+local ignore_install = { 'rust_analyzer' }
 
 -- Skip Go tooling inside distrobox (no Go toolchain there)
 if vim.env.CONTAINER_ID then table.insert(ignore_install, 'gopls') end
@@ -28,13 +26,11 @@ local all_servers = {
   'bashls',
   'vue_ls',
   'jdtls',
+  'arduino_language_server',
+  'yamlls',
 }
 
-for _, s in ipairs(lspconfig.servers) do
-  if not table_contains(ignore_install, s) and not table_contains(all_servers, s) then table.insert(all_servers, s) end
-end
-
--- Also drop ignored servers from the hardcoded list above
+-- Drop ignored servers from the list
 for i = #all_servers, 1, -1 do
   if table_contains(ignore_install, all_servers[i]) then table.remove(all_servers, i) end
 end

@@ -1,42 +1,43 @@
-local on_attach = require('nvchad.configs.lspconfig').on_attach
-local on_init = function(_, _bufnr) end
-local capabilities = require('nvchad.configs.lspconfig').capabilities
--- local lspconfig = require("lspconfig") -- pre nvim 0.11
-local lspconfig = require 'nvchad.configs.lspconfig' -- nvim 0.11
-
-capabilities = require('blink.cmp').get_lsp_capabilities(capabilities)
-
-capabilities.textDocument.completion.completionItem = {
-  documentationFormat = { 'markdown', 'plaintext' },
-  snippetSupport = true,
-  preselectSupport = true,
-  insertReplaceSupport = true,
-  labelDetailsSupport = true,
-  deprecatedSupport = true,
-  commitCharactersSupport = true,
-  tagSupport = { valueSet = { 1 } },
-  resolveSupport = {
-    properties = {
-      'documentation',
-      'detail',
-      'additionalTextEdits',
-    },
+local severity = vim.diagnostic.severity
+vim.diagnostic.config {
+  virtual_text = false, -- tiny-inline-diagnostic shows them instead
+  signs = {
+    text = { [severity.ERROR] = '󰅙', [severity.WARN] = '', [severity.INFO] = '󰋼', [severity.HINT] = '󰌵' },
   },
+  underline = true,
+  float = { border = 'single' },
 }
 
--- list of all servers configured.
-lspconfig.servers = {
-  'lua_ls',
-  'neocmake',
-  'clangd',
-  'vue_ls',
-  'asm_lsp',
-  'racket_langserver',
-  'arduino_language_server',
-  'yamlls',
-  'basedpyright',
-  'ruff',
-}
+-- ========================================== --
+-- Keymaps, set for every language server
+-- ========================================== --
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('LspKeymaps', { clear = true }),
+  callback = function(ev)
+    local function map(lhs, rhs, desc) vim.keymap.set('n', lhs, rhs, { buffer = ev.buf, desc = 'LSP ' .. desc }) end
+
+    map('gD', vim.lsp.buf.declaration, 'Go to declaration')
+    map('gd', vim.lsp.buf.definition, 'Go to definition')
+    map('<leader>wa', vim.lsp.buf.add_workspace_folder, 'Add workspace folder')
+    map('<leader>wr', vim.lsp.buf.remove_workspace_folder, 'Remove workspace folder')
+    map('<leader>wl', function() print(vim.inspect(vim.lsp.buf.list_workspace_folders())) end, 'List workspace folders')
+    map('<leader>D', vim.lsp.buf.type_definition, 'Go to type definition')
+    -- Neovim's own rename: only asks a server that supports it. Changes to other files stay
+    -- unsaved so you can review them, then save everything with :wa
+    map('<leader>ra', vim.lsp.buf.rename, 'Rename')
+  end,
+})
+
+-- ========================================== --
+-- Defaults, used by every language server
+-- ========================================== --
+-- Semantic highlighting is off unless a server below overrides on_init
+local on_init = function(_, _bufnr) end
+
+vim.lsp.config('*', {
+  capabilities = require('blink.cmp').get_lsp_capabilities(),
+  on_init = function(client) client.server_capabilities.semanticTokensProvider = nil end,
+})
 
 -- list of servers configured with default config.
 local default_servers = {
@@ -51,68 +52,35 @@ local default_servers = {
 
 -- lsps with default config
 for _, lsp in ipairs(default_servers) do
-  -- lspconfig[lsp].setup({ -- pre nvim 0.11
-  vim.lsp.config(lsp, { -- nvim 0.11
-    on_attach = on_attach,
+  vim.lsp.config(lsp, {
     on_init = on_init,
-    capabilities = capabilities,
   })
 end
 
 -- C/C++
-vim.lsp.config('clangd', { -- nvim 0.11
-  on_attach = function(client, bufnr)
+vim.lsp.config('clangd', {
+  on_attach = function(client)
     client.server_capabilities.documentFormattingProvider = false
     client.server_capabilities.documentRangeFormattingProvider = false
-    on_attach(client, bufnr)
   end,
   cmd = {
     'clangd',
     '--clang-tidy',
   },
   on_init = on_init,
-  capabilities = capabilities,
 })
 
--- Golang
--- vim.lsp.config('gopls', { -- nvim 0.11
---   on_attach = function(client, bufnr)
---     client.server_capabilities.documentFormattingProvider = false
---     client.server_capabilities.documentRangeFormattingProvider = false
---     on_attach(client, bufnr)
---   end,
---   on_init = on_init,
---   capabilities = capabilities,
---   cmd = { 'gopls' },
---   filetypes = { 'go', 'gomod', 'gowork' },
---   -- root_dir = lspconfig.util.root_pattern("go.work", "go.mod", ".git"), -- pre nvim 0.11
---   root_dir = require('lspconfig.util').root_pattern('go.work', 'go.mod', '.git'), -- nvim 0.11
---   settings = {
---     gopls = {
---       analyses = {
---         unusedparams = true,
---       },
---       completeUnimported = true,
---       usePlaceholders = true,
---       staticcheck = true,
---     },
---   },
--- })
-
--- lspconfig.lua_ls.setup({ -- pre nvim 0.11
-vim.lsp.config('lua_ls', { -- nvim 0.11
-  on_attach = on_attach,
+-- Lua
+vim.lsp.config('lua_ls', {
   on_init = on_init,
-  capabilities = capabilities,
 
   settings = {
     Lua = {
+      runtime = { version = 'LuaJIT' },
       workspace = {
         library = {
           vim.fn.expand '$VIMRUNTIME/lua',
           vim.fn.expand '$VIMRUNTIME/lua/vim/lsp',
-          vim.fn.stdpath 'data' .. '/lazy/ui/nvchad_types',
-          vim.fn.stdpath 'data' .. '/lazy/lazy.nvim/lua/lazy',
           '${3rd}/love2d/library',
         },
         maxPreload = 100000,
@@ -128,9 +96,7 @@ vim.lsp.config('asm_lsp', {
 })
 -- Neocmake with formatting enabled
 vim.lsp.config('neocmake', {
-  on_attach = on_attach,
   on_init = on_init,
-  capabilities = capabilities,
 
   init_options = {
     format = { enable = true },
@@ -153,18 +119,13 @@ vim.lsp.config('basedpyright', {
       },
     },
   },
-  on_attach = on_attach,
   init_options = {
     markupKindPrefered = 'markdown',
   },
-  capabilities = capabilities,
 })
 
 vim.lsp.config('ruff', {
-  on_attach = function(client, bufnr)
-    client.server_capabilities.hoverProvider = false
-    on_attach(client, bufnr)
-  end,
+  on_attach = function(client) client.server_capabilities.hoverProvider = false end,
 })
 
 vim.lsp.config('arduino_language_server', {
@@ -185,7 +146,6 @@ vim.lsp.config('arduino_language_server', {
       semantic_Tokens = vim.NIL,
     },
   },
-  on_attach = on_attach,
   on_init = on_init,
 })
 
@@ -215,5 +175,29 @@ vim.lsp.config('taplo', {
   },
 })
 
--- servers not installed by mason (mason-lspconfig only enables what it installs)
-vim.lsp.enable { 'asm_lsp', 'racket_langserver', 'glsl_analyzer', 'arduino_language_server' }
+-- mason-lspconfig enables the servers that Mason installs.
+-- These come from elsewhere, so enable the ones that are actually on this machine.
+for server, command in pairs {
+  asm_lsp = 'asm-lsp',
+  racket_langserver = 'racket',
+  glsl_analyzer = 'glsl_analyzer',
+  arduino_language_server = 'arduino-language-server',
+  zls = 'zls',
+  taplo = 'taplo',
+} do
+  if vim.fn.executable(command) == 1 then vim.lsp.enable(server) end
+end
+
+-- Mason can enable a server after the first file's FileType event but before startup ends.
+-- Neovim doesn't look back at that file, so start its servers here.
+vim.api.nvim_create_autocmd('VimEnter', {
+  once = true,
+  callback = function()
+    if vim.fn.exists '#nvim.lsp.enable#FileType' == 0 then return end
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype ~= '' then
+        vim.api.nvim_exec_autocmds('FileType', { group = 'nvim.lsp.enable', buffer = buf, modeline = false })
+      end
+    end
+  end,
+})

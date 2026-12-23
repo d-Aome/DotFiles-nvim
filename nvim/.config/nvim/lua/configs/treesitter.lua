@@ -1,63 +1,58 @@
 local M = {}
 
-M.opts = {
-  ensure_installed = {
-    -- Base & Shell
-    'bash',
-    'make',
-    'cmake',
-    'toml',
-    'yaml',
-    'printf',
-    'diff',
+M.ensure_installed = {
+  -- Base & Shell
+  'bash',
+  'make',
+  'cmake',
+  'toml',
+  'yaml',
+  'printf',
+  'diff',
 
-    -- C / C++ / Rust
-    'c',
-    'cpp',
-    'rust',
+  -- C / C++ / Rust
+  'c',
+  'cpp',
+  'rust',
 
-    -- Go
-    'go',
-    'gomod',
-    'gosum',
-    'gotmpl',
-    'gowork',
+  -- Go
+  'go',
+  'gomod',
+  'gosum',
+  'gotmpl',
+  'gowork',
 
-    -- Web & Docs
-    'html',
-    'markdown',
-    'markdown_inline',
-    'query',
-    'javascript',
-    'tsx',
-    'typescript',
+  -- Web & Docs
+  'html',
+  'markdown',
+  'markdown_inline',
+  'query',
+  'javascript',
+  'tsx',
+  'typescript',
 
-    -- Neovim / Lua
-    'lua',
-    'luadoc',
-    'vim',
-    'vimdoc',
+  -- Neovim / Lua
+  'lua',
+  'luadoc',
+  'vim',
+  'vimdoc',
 
-    -- others
-    'python',
-    'regex',
-    'java',
-  },
-  auto_install = true,
-  highlight = {
-    enable = true,
-    use_languagetree = true,
-  },
-  indent = { enable = true },
-  textobjexts = {
-    select = {
-      enable = false,
-    },
-  },
+  -- others
+  'python',
+  'regex',
+  'java',
 }
 
-M.setup = function(_, opts)
-  require('nvim-treesitter.config').setup(opts)
+-- Runs after nvim-treesitter is installed or updated
+M.build = function(kind)
+  local treesitter = require 'nvim-treesitter'
+  if kind ~= 'install' then
+    treesitter.update()
+    return
+  end
+  -- Also rebuild parsers from an earlier setup, their queries still link to its folder
+  local languages = vim.list_extend(treesitter.get_installed 'parsers', M.ensure_installed)
+  treesitter.install(vim.list.unique(languages), { force = true })
 end
 
 return M

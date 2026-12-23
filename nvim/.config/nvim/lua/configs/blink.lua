@@ -1,8 +1,3 @@
-local nvchad_menu = require('nvchad.blink').menu
-
--- 2. Force the padding to be a valid number
-if nvchad_menu.draw and nvchad_menu.draw.padding then nvchad_menu.draw.padding = 1 end
-
 return {
   -- Your custom nvim-cmp style mappings
   snippets = {
@@ -26,7 +21,14 @@ return {
     accept = {
       auto_brackets = { enabled = true },
     },
-    menu = nvchad_menu,
+    menu = {
+      scrollbar = false,
+      border = 'single',
+      draw = {
+        padding = 1,
+        columns = { { 'kind_icon' }, { 'label' }, { 'kind' } },
+      },
+    },
   },
   fuzzy = {
     frecency = {
@@ -54,6 +56,8 @@ return {
     -- LuaSnip jumps
     ['<A-k>'] = { 'snippet_forward', 'fallback' },
     ['<A-j>'] = { 'snippet_backward', 'fallback' },
+    ['<Tab>'] = { 'select_next', 'snippet_forward', 'fallback' },
+    ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
   },
 
   cmdline = {

@@ -1,27 +1,10 @@
 local map = vim.keymap.set
 
 -- ========================================================================== --
---                               WHICH-KEY SETUP                              --
--- ========================================================================== --
--- This registers the group names so the menu shows "+Find", "+Git", etc.
-local wk = require 'which-key'
-local filetype = require 'vim.filetype'
-wk.add {
-  { '<leader>c', group = 'Code / LSP' },
-  { '<leader>f', group = 'Find (Telescope)' },
-  { '<leader>g', group = 'Git' },
-  { '<leader>h', group = 'Harpoon' },
-  { '<leader>n', group = 'Notes / Noice' },
-  { '<leader>t', group = 'Toggle / Themes' },
-  { '<leader>w', group = 'Window / WhichKey' },
-  { '<leader>x', group = 'Diagnostics (Trouble)' },
-}
-
--- ========================================================================== --
 --                             CORE KEYBINDINGS                               --
 -- ========================================================================== --
 map('t', '<ESC>', '<C-\\><C-n>')
-map('n', '<leader>ch', '<cmd>NvCheatsheet<CR>', { desc = 'toggle nvcheatsheet' })
+map('n', '<leader>ch', function() require('telescope.builtin').keymaps() end, { desc = 'Cheatsheet: search keymaps' })
 map('c', '<ESC>', '<C-c>')
 -- -- File & Window Management --
 map({ 'n', 'v' }, '<leader>s', '<cmd>w<cr>', { desc = 'Save file', silent = false })
@@ -33,7 +16,7 @@ map('n', '<leader>nb', '<cmd>bn<CR>', { desc = 'Go to [N]ext [B]uffer' })
 map('n', '<leader>pb', '<cmd>bp<CR>', { desc = 'Go to [P]revious [B]uffer' })
 
 -- In init.lua
-map('n', '\'', '`', { desc = 'Jump to exact mark position' })
+map('n', "'", '`', { desc = 'Jump to exact mark position' })
 -- -- Navigation & Centering --
 map({ 'n', 'v' }, '<C-d>', '<C-d>zz', { desc = 'Jump Down Half Page (Center)' })
 map({ 'n', 'v' }, '<C-u>', '<C-u>zz', { desc = 'Jump Up Half Page (Center)' })
@@ -54,8 +37,8 @@ map('n', '<leader>o', 'o<ESC>', { desc = 'Insert line below' })
 map('n', '<leader>O', 'O<ESC>', { desc = 'Insert line above' })
 
 -- -- Visual Mode Moves (The Primeagen mappinngs) --
-map('v', '<C-j>', ':m \'>+1<CR>gv=gv', { desc = 'Move Line Down' })
-map('v', '<C-k>', ':m \'<-2<CR>gv=gv', { desc = 'Move Line Up' })
+map('v', '<C-j>', ":m '>+1<CR>gv=gv", { desc = 'Move Line Down' })
+map('v', '<C-k>', ":m '<-2<CR>gv=gv", { desc = 'Move Line Up' })
 map('v', '<', '<gv', { desc = 'Indent Left' })
 map('v', '>', '>gv', { desc = 'Indent Right' })
 map('x', '<leader>p', '"_dP', { desc = 'Paste over selection (Keep clipboard)' })
@@ -124,8 +107,13 @@ vim.keymap.set(
 )
 -- -- Git (Neogit) --
 map('n', '<leader>gg', function() require('neogit').open { kind = 'vsplit' } end, { desc = 'Open Neogit' })
--- -- Themes (NvChad) --
-map('n', '<leader>th', function() require('nvchad.themes').open {} end, { desc = 'NvChad Themes' })
+-- -- Themes --
+map(
+  'n',
+  '<leader>th',
+  function() require('telescope.builtin').colorscheme { enable_preview = true } end,
+  { desc = 'Themes' }
+)
 
 -- -- Trouble --
 map('n', '<leader>xx', '<cmd>Trouble diagnostics toggle<cr>', { desc = 'Trouble: Diagnostics' })
@@ -139,10 +127,15 @@ map(
 )
 map('n', '<leader>xL', '<cmd>Trouble loclist toggle<cr>', { desc = 'Trouble: Loclist' })
 map('n', '<leader>xq', '<cmd>Trouble qflist toggle<cr>', { desc = 'Trouble: Quickfix' })
-map('n', '<leader>xt', '<cmd>TodoQuickFix<CR>', { desc = 'Trouble: Todo\'s' })
+map('n', '<leader>xt', '<cmd>TodoQuickFix<CR>', { desc = "Trouble: Todo's" })
 
--- -- Noice --
-map('n', '<leader>nd', '<cmd>NoiceDismiss<CR>', { desc = 'Dismiss Notifications' })
+-- -- Notifications --
+map(
+  'n',
+  '<leader>nd',
+  function() require('notify').dismiss { silent = true, pending = true } end,
+  { desc = 'Dismiss Notifications' }
+)
 
 -- -- WhichKey Direct --
 map('n', '<leader>wK', '<cmd>WhichKey <CR>', { desc = 'Show All Keymaps' })
@@ -172,14 +165,40 @@ end
 -- ========================================================================== --
 --                                 HARPOON                                    --
 -- ========================================================================== --
-local harpoon = require 'harpoon'
-harpoon:setup { settings = { save_on_toggle = true, sync_on_ui_close = true } }
-
 -- Actions
-map('n', '<leader>a', function() harpoon:list():add() end, { desc = 'Harpoon: Add File' })
-map('n', '<leader>he', function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = 'Harpoon: Menu' })
+map('n', '<leader>a', function() require('harpoon'):list():add() end, { desc = 'Harpoon: Add File' })
+map('n', '<leader>he', function()
+  local harpoon = require 'harpoon'
+  harpoon.ui:toggle_quick_menu(harpoon:list())
+end, { desc = 'Harpoon: Menu' })
+map('n', '<leader>e', function() require('configs.harpoon').telescope() end, { desc = 'Open harpoon window' })
 
 -- Navigation (1-9)
 for i = 1, 9 do
-  map('n', '<leader>' .. i, function() harpoon:list():select(i) end, { desc = 'Harpoon: Go to ' .. i })
+  map('n', '<leader>' .. i, function() require('harpoon'):list():select(i) end, { desc = 'Harpoon: Go to ' .. i })
 end
+
+-- ========================================================================== --
+--                       TELESCOPE, DEBUGGING & TESTING                       --
+-- ========================================================================== --
+for _, module in ipairs { 'configs.telescope', 'configs.dap' } do
+  for _, key in ipairs(require(module).keys) do
+    map('n', key[1], key[2], { desc = key.desc })
+  end
+end
+
+map('n', '<leader>tr', function() require('neotest').run.run() end, { desc = 'Test: Run Nearest' })
+map('n', '<leader>tso', function() require('neotest').output.open { enter = true } end, { desc = 'Test: Show Output' })
+map('n', '<leader>tf', function()
+  if vim.bo.filetype == 'rust' then
+    vim.cmd.RustLsp 'testables'
+  else
+    require('neotest').run.run(vim.fn.expand '%')
+  end
+end, { desc = 'Test: Run File' })
+map('n', '<leader>ts', function() require('neotest').summary.toggle() end, { desc = 'Test: Toggle Summary' })
+
+-- -- Language extras --
+map('n', ',v', '<cmd>VenvSelect<cr>', { desc = 'Python: Select venv' })
+map('n', '<leader>lf', '<cmd>Lspsaga finder<CR>', { desc = 'LSPsaga finder' })
+map('n', '<leader>ec', '<cmd>RustLsp explainError cycle<CR>', { desc = 'Rust: Explain Error (Cycle)' })

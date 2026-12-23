@@ -1,5 +1,3 @@
-dofile(vim.g.base46_cache .. 'telescope')
-
 local M = {}
 M.keys = {
   -- ========================================== --
@@ -134,59 +132,63 @@ M.keys = {
   },
 }
 
-M.opts = {
-  defaults = {
-    prompt_prefix = '   ',
-    selection_caret = ' ',
-    entry_prefix = ' ',
-    sorting_strategy = 'ascending',
-    layout_config = {
-      horizontal = {
-        prompt_position = 'top',
-        preview_width = 0.55,
+M.setup = function()
+  local telescope = require 'telescope'
+  telescope.setup {
+    defaults = {
+      prompt_prefix = '   ',
+      selection_caret = ' ',
+      entry_prefix = ' ',
+      sorting_strategy = 'ascending',
+      layout_config = {
+        horizontal = {
+          prompt_position = 'top',
+          preview_width = 0.55,
+        },
+        width = 0.87,
+        height = 0.80,
       },
-      width = 0.87,
-      height = 0.80,
+      file_ignore_patterns = {
+        'node_modules/',
+        '.git/',
+        'package%-lock%.json',
+        'out/',
+        'build/',
+        'dest/',
+        'Debug/',
+        '*.o',
+        '*.so',
+        '*.a',
+        '*.jpg',
+        '*.jpeg',
+        '*.png',
+        '*.gif',
+        '*.bmp',
+        '*.tiff',
+        'vendor/',
+        'target/',
+        'generated/',
+        'thirdparty',
+      },
+      mappings = {
+        n = { ['q'] = require('telescope.actions').close },
+      },
     },
-    file_ignore_patterns = {
-      'node_modules/',
-      '.git/',
-      'package%-lock%.json',
-      'out/',
-      'build/',
-      'dest/',
-      'Debug/',
-      '*.o',
-      '*.so',
-      '*.a',
-      '*.jpg',
-      '*.jpeg',
-      '*.png',
-      '*.gif',
-      '*.bmp',
-      '*.tiff',
-      'vendor/',
-      'target/',
-      'generated/',
-      'thirdparty',
-    },
-    mappings = {
-      n = { ['q'] = require('telescope.actions').close },
-    },
-  },
 
-  extensions_list = { 'themes', 'terms' },
-  extensions = {
-    fzf = {
-      fuzzy = true, -- false will only do exact matching
-      override_generic_sorter = true, -- override the generic sorter
-      override_file_sorter = true, -- override the file sorter
-      case_mode = 'smart_case', -- or "ignore_case" or "respect_case"
+    extensions = {
+      fzf = {
+        fuzzy = true, -- false will only do exact matching
+        override_generic_sorter = true, -- override the generic sorter
+        override_file_sorter = true, -- override the file sorter
+        case_mode = 'smart_case', -- or "ignore_case" or "respect_case"
+      },
+      frecency = {
+        db_safe_mode = false,
+      },
     },
-    frecency = {
-      db_safe_mode = false,
-    },
-  },
-}
+  }
+  telescope.load_extension 'fzf'
+  telescope.load_extension 'frecency'
+end
 
 return M
