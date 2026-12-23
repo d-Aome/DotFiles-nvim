@@ -73,3 +73,31 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.opt_local.softtabstop = 0 -- 0 = don't mix spaces in when you press <Tab>
   end,
 })
+
+-- Keep the command line blank after running a : command: remove the command right away,
+-- and anything it printed (like "written" or an error) after a few seconds. :messages still has them
+local clear_after_ms = 3000
+local clear_timer = assert(vim.uv.new_timer())
+
+local function clear_cmdline()
+  if vim.api.nvim_get_mode().mode:find '^[cr]' then return end -- typing a command or answering a prompt
+  vim.api.nvim_echo({ { '' } }, false, {})
+end
+
+autocmd('CmdlineLeave', {
+  group = augroup('clear_cmdline', { clear = true }),
+  pattern = ':',
+  callback = function()
+    local command = ':' .. vim.fn.getcmdline()
+    vim.schedule(function()
+      -- The command itself is still on screen only if it didn't print anything
+      local row = vim.o.lines - vim.o.cmdheight + 1
+      local shown = ''
+      for col = 1, math.min(#command, vim.o.columns) do
+        shown = shown .. vim.fn.screenstring(row, col)
+      end
+      if shown == command:sub(1, #shown) then clear_cmdline() end
+    end)
+    clear_timer:start(clear_after_ms, 0, vim.schedule_wrap(clear_cmdline))
+  end,
+})
