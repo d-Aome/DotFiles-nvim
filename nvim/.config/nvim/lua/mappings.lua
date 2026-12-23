@@ -1,20 +1,6 @@
 local map = vim.keymap.set
 
--- ========================================================================== --
---                               WHICH-KEY SETUP                              --
--- ========================================================================== --
--- This registers the group names so the menu shows "+Find", "+Git", etc.
-local wk = require 'which-key'
 local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
-wk.add {
-  { '<leader>c', group = 'Code / LSP' },
-  { '<leader>f', group = 'Find (Telescope)' },
-  { '<leader>g', group = 'Git' },
-  { '<leader>n', group = 'Notes / Noice' },
-  { '<leader>t', group = 'Toggle / Themes' },
-  { '<leader>w', group = 'Window / WhichKey' },
-  { '<leader>x', group = 'Diagnostics (Trouble)' },
-}
 
 -- ========================================================================== --
 --                             CORE KEYBINDINGS                               --
@@ -129,8 +115,13 @@ vim.keymap.set('n', '[t', function() require('todo-comments').jump_prev() end, {
 
 -- -- Git (Neogit) --
 map('n', '<leader>gg', function() require('neogit').open { kind = 'vsplit' } end, { desc = 'Open Neogit' })
--- -- Themes (NvChad) --
-map('n', '<leader>th', function() require('nvchad.themes').open {} end, { desc = 'NvChad Themes' })
+-- -- Themes --
+map(
+  'n',
+  '<leader>th',
+  function() require('telescope.builtin').colorscheme { enable_preview = true } end,
+  { desc = 'Themes' }
+)
 
 -- -- Trouble --
 map('n', '<leader>xx', '<cmd>Trouble diagnostics toggle<cr>', { desc = 'Trouble: Diagnostics' })
@@ -142,8 +133,13 @@ map(
   { desc = 'Trouble: LSP Definitions' }
 )
 
--- -- Noice --
-map('n', '<leader>nd', '<cmd>NoiceDismiss<CR>', { desc = 'Dismiss Notifications' })
+-- -- Notifications --
+map(
+  'n',
+  '<leader>nd',
+  function() require('notify').dismiss { silent = true, pending = true } end,
+  { desc = 'Dismiss Notifications' }
+)
 
 -- -- WhichKey Direct --
 map('n', '<leader>wK', '<cmd>WhichKey <CR>', { desc = 'Show All Keymaps' })
@@ -163,3 +159,35 @@ for _, op in ipairs { 'gU', 'gu', 'g~' } do
     end)
   end
 end
+
+-- ========================================================================== --
+--                       TELESCOPE, DEBUGGING & TESTING                       --
+-- ========================================================================== --
+for _, module in ipairs { 'configs.telescope', 'configs.dap' } do
+  for _, key in ipairs(require(module).keys) do
+    map('n', key[1], key[2], { desc = key.desc })
+  end
+end
+
+map('n', '<leader>tr', function() require('neotest').run.run() end, { desc = 'Test: Run Nearest' })
+map('n', '<leader>tso', function() require('neotest').output.open { enter = true } end, { desc = 'Test: Show Output' })
+map('n', '<leader>tf', function()
+  if vim.bo.filetype == 'rust' then
+    vim.cmd.RustLsp 'testables'
+  else
+    require('neotest').run.run(vim.fn.expand '%')
+  end
+end, { desc = 'Test: Run File' })
+map('n', '<leader>ts', function() require('neotest').summary.toggle() end, { desc = 'Test: Toggle Summary' })
+
+-- -- Language extras --
+map('n', ',v', '<cmd>VenvSelect<cr>', { desc = 'Python: Select venv' })
+map('n', '<leader>lf', '<cmd>Lspsaga finder<CR>', { desc = 'LSPsaga finder' })
+map('n', '<leader>ec', '<cmd>RustLsp explainError cycle<CR>', { desc = 'Rust: Explain Error (Cycle)' })
+
+-- -- Spell check --
+map('n', '<leader>tw', function() require('configs.fastspell').toggle() end, { desc = 'Toggle Spell Check' })
+
+-- -- Neogen --
+map('n', '<leader>nf', function() require('neogen').generate() end, { desc = 'Neogen: annotate function' })
+map('n', '<leader>nc', function() require('neogen').generate { type = 'class' } end, { desc = 'Neogen: annotate class' })

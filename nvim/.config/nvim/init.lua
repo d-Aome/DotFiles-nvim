@@ -1,48 +1,33 @@
-vim.g.base46_cache = vim.fn.stdpath 'data' .. '/base46/'
 vim.g.mapleader = ' '
 
--- bootstrap lazy and all plugins
-local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not vim.uv.fs_stat(lazypath) then
-  local repo = 'https://github.com/folke/lazy.nvim.git'
-  vim.fn.system {
-    'git',
-    'clone',
-    '--filter=blob:none',
-    repo,
-    '--branch=stable',
-    lazypath,
-  }
-end
-
+-- Make tools installed with cargo available, even when Neovim isn't started from a shell
 local cargo_bin = vim.fn.expand '~/.cargo/bin'
-
 if vim.fn.isdirectory(cargo_bin) == 1 and not string.find(vim.env.PATH, cargo_bin, 1, true) then
   vim.env.PATH = cargo_bin .. ':' .. vim.env.PATH
 end
 
-vim.opt.rtp:prepend(lazypath)
-vim.opt.exrc = true
+-- Built-in plugins that are never used (oil.nvim replaces netrw)
+for _, name in ipairs {
+  '2html_plugin',
+  'gzip',
+  'matchit',
+  'netrw',
+  'netrwPlugin',
+  'nvim_dir_plugin',
+  'remote_plugins',
+  'spellfile_plugin',
+  'tar',
+  'tarPlugin',
+  'tutor_mode_plugin',
+  'zip',
+  'zipPlugin',
+} do
+  vim.g['loaded_' .. name] = 1
+end
 
-local lazy_config = require 'configs.lazy'
--- load plugins
-require('lazy').setup({
-  {
-    'NvChad/NvChad',
-    lazy = false,
-    branch = 'v2.5',
-    import = 'nvchad.plugins',
-  },
-
-  { import = 'plugins' },
-}, lazy_config)
-
-dofile(vim.g.base46_cache .. 'defaults')
-dofile(vim.g.base46_cache .. 'statusline')
 require 'options'
 require 'autocmds'
--- require 'load_test_lsp'
+require('pack').setup(require 'plugins')
 
 vim.schedule(function() require 'mappings' end)
 -- #vim: et:ts=4:sw=4
--- load theme
