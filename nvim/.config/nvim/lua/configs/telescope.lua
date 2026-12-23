@@ -5,7 +5,16 @@ M.keys = {
   -- ========================================== --
   {
     '<leader>ff',
-    function() require('telescope.builtin').find_files() end,
+    function()
+      require('telescope.builtin').find_files {
+        find_command = {
+          'rg',
+          '--no-config',
+          '--files',
+          '--sortr=modified',
+        },
+      }
+    end,
     desc = 'Find Files',
   },
   {
@@ -18,7 +27,22 @@ M.keys = {
     function() require('telescope.builtin').buffers() end,
     desc = 'Find Buffers',
   },
-
+  {
+    '<leader>fH',
+    function()
+      local root = vim.fs.root(0, '.clangd')
+      if not root then
+        vim.notify('no .clangd found above this file', vim.log.levels.WARN)
+        return
+      end
+      require('telescope.builtin').find_files {
+        cwd = root,
+        prompt_title = 'Headers',
+        find_command = { 'rg', '--files', '--glob', '*.{h,hpp}' },
+      }
+    end,
+    desc = 'Find .h/.hpp files in clangd project',
+  },
   -- ========================================== --
   -- Search & Grep
   -- ========================================== --
@@ -159,6 +183,7 @@ M.setup = function()
         '*.o',
         '*.so',
         '*.a',
+        '*.pdf',
         '*.jpg',
         '*.jpeg',
         '*.png',
@@ -169,6 +194,9 @@ M.setup = function()
         'target/',
         'generated/',
         'thirdparty',
+        '[%/_%-%.]x86',
+        '[%/_%-%.]arm',
+        '[%/_%-%.]aarch64',
       },
       mappings = {
         n = { ['q'] = require('telescope.actions').close },

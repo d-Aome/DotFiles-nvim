@@ -21,7 +21,6 @@ return {
     dependencies = { 'mason-org/mason.nvim', 'neovim/nvim-lspconfig' },
     config = function() require 'configs.mason-lspconfig' end,
   },
-  { 'chrisgrieser/nvim-lsp-endhints', event = 'LspAttach', main = 'lsp-endhints', opts = {} },
   {
     'linux-cultist/venv-selector.nvim',
     ft = 'python',
@@ -29,6 +28,8 @@ return {
     dependencies = { 'nvim-telescope/telescope.nvim' },
     opts = { options = {}, search = {} },
   },
+  -- Loaded by configs/lspconfig.lua
+  { 'b0o/schemastore.nvim' },
   {
     'folke/lazydev.nvim',
     ft = 'lua',
@@ -202,7 +203,7 @@ return {
 
   -- ========================================================================== --
   --                           NAVIGATION & SEARCH                              --
-  --                 Telescope, File Explorers, Harpoon & Marks                 --
+  --                 Telescope, File Explorers & Marks                          --
   -- ========================================================================== --
   {
     'nvim-telescope/telescope.nvim',
@@ -214,12 +215,6 @@ return {
       { 'nvim-telescope/telescope-frecency.nvim', version = vim.version.range '*' },
     },
     config = function() require('configs.telescope').setup() end,
-  },
-  {
-    'ThePrimeagen/harpoon',
-    version = 'harpoon2',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    config = function() require('configs.harpoon').setup() end,
   },
   {
     'stevearc/oil.nvim',
@@ -347,6 +342,25 @@ return {
   --                           UTILITIES & WORKFLOW                             --
   -- ========================================================================== --
   {
+    'danymat/neogen',
+    cmd = 'Neogen',
+    dependencies = { 'nvim-treesitter/nvim-treesitter', 'L3MON4D3/LuaSnip' },
+    opts = {
+      snippet_engine = 'luasnip',
+      languages = {
+        python = { template = { annotation_convention = 'google_docstrings' } },
+        -- c / cpp default to doxygen; set them explicitly if you want something else
+        typescript = { template = { annotation_convention = 'tsdoc' } },
+      },
+    },
+  },
+  {
+    'lucaSartore/fastspell.nvim',
+    event = { 'BufReadPost', 'BufNewFile' },
+    build = { 'sh', 'lua/scripts/install.sh' },
+    config = function() require 'configs.fastspell' end,
+  },
+  {
     'lukas-reineke/indent-blankline.nvim',
     event = { 'BufReadPost', 'BufNewFile' },
     config = function()
@@ -369,8 +383,7 @@ return {
         { '<leader>c', group = 'Code / LSP' },
         { '<leader>f', group = 'Find (Telescope)' },
         { '<leader>g', group = 'Git' },
-        { '<leader>h', group = 'Harpoon' },
-        { '<leader>n', group = 'Notifications' },
+        { '<leader>n', group = 'Notifications / Neogen' },
         { '<leader>t', group = 'Toggle / Themes' },
         { '<leader>w', group = 'Window / WhichKey' },
         { '<leader>x', group = 'Diagnostics (Trouble)' },

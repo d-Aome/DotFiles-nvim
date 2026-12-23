@@ -17,10 +17,12 @@ local prettier_filetypes = {
 local formatters_by_ft_table = {
   lua = { 'stylua' },
   python = { 'ruff_format' },
-  c = { 'clang-format' },
-  cpp = { 'clang-format' },
+  c = { 'clang_format' },
+  cpp = { 'clang_format' },
   go = { 'goimports', 'gofumpt', 'golines' },
   sh = { 'shfmt' },
+  make = { 'mbake' },
+  cmake = { 'cmakefmt' },
 }
 
 -- Safely merge the prettier filetypes into formatters_by_ft
@@ -31,6 +33,14 @@ end
 local options = {
   formatters_by_ft = formatters_by_ft_table,
   formatters = {
+    mbake = {
+      command = 'mbake',
+      args = { 'format', '--stdin' },
+    },
+    cmakefmt = {
+      command = 'cmakefmt',
+      args = { '-', '--stdin-path', '$FILENAME' },
+    },
     ['clang-format'] = {
       prepend_args = {
         '--style={ \

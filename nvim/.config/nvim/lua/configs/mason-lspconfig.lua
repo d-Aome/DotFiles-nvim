@@ -1,6 +1,6 @@
 -- List of servers to ignore during install
 -- (rustaceanvim starts rust_analyzer itself)
-local ignore_install = { 'rust_analyzer' }
+local ignore_install = { 'rust_analyzer', 'neocmake' }
 
 -- Skip Go tooling inside distrobox (no Go toolchain there)
 if vim.env.CONTAINER_ID then table.insert(ignore_install, 'gopls') end
@@ -18,14 +18,13 @@ local all_servers = {
   'clangd',
   'lua_ls',
   'gopls',
-  'neocmake',
   'html',
   'cssls',
   'basedpyright',
   'ruff',
   'bashls',
   'vue_ls',
-  'jdtls',
+  'bacon_ls',
   'arduino_language_server',
   'yamlls',
 }

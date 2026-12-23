@@ -22,9 +22,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('<leader>wr', vim.lsp.buf.remove_workspace_folder, 'Remove workspace folder')
     map('<leader>wl', function() print(vim.inspect(vim.lsp.buf.list_workspace_folders())) end, 'List workspace folders')
     map('<leader>D', vim.lsp.buf.type_definition, 'Go to type definition')
-    -- Neovim's own rename: only asks a server that supports it. Changes to other files stay
-    -- unsaved so you can review them, then save everything with :wa
-    map('<leader>ra', vim.lsp.buf.rename, 'Rename')
   end,
 })
 
@@ -94,14 +91,15 @@ vim.lsp.config('asm_lsp', {
   filetypes = { 'asm', 's', 'S' },
   root_markers = { '.git' },
 })
--- Neocmake with formatting enabled
+-- Neocmake
 vim.lsp.config('neocmake', {
   on_init = on_init,
 
   init_options = {
-    format = { enable = true },
+    format = { enable = false },
     lint = { enable = true },
-    scan_cmake_in_package = true,
+    scan_cmake_in_package = false,
+    semantic_token = false,
   },
 })
 
@@ -128,6 +126,23 @@ vim.lsp.config('ruff', {
   on_attach = function(client) client.server_capabilities.hoverProvider = false end,
 })
 
+vim.lsp.config('bacon_ls', {
+  init_options = {
+    cargo = { updateOnInsert = true },
+  },
+  on_init = on_init,
+  settings = {
+    bacon_ls = {
+      backend = 'bacon',
+      cargo = {
+        command = 'clippy',
+        allTargets = false,
+        noDefaultFeatures = false,
+        updateOnInsertDebounceMillis = 500,
+      },
+    },
+  },
+})
 vim.lsp.config('arduino_language_server', {
   cmd = {
     'arduino-language-server',
@@ -152,14 +167,9 @@ vim.lsp.config('arduino_language_server', {
 vim.lsp.config('yamlls', {
   settings = {
     yaml = {
-      schemaStore = { enable = true, url = 'https://schemastore.org/api/json/catalog.json' },
+      schemaStore = { enable = false, url = '' },
     },
-    schemas = {
-      ['https://schemastore.org/clangd.json'] = {
-        '.clangd',
-        'clangd/config.yaml',
-      },
-    },
+    schemas = require('schemastore').yaml.schemas(),
   },
 })
 
@@ -184,6 +194,8 @@ for server, command in pairs {
   arduino_language_server = 'arduino-language-server',
   zls = 'zls',
   taplo = 'taplo',
+  neocmake = 'neocmakelsp',
+  bacon_ls = 'bacon-ls',
 } do
   if vim.fn.executable(command) == 1 then vim.lsp.enable(server) end
 end

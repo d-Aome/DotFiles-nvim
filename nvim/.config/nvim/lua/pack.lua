@@ -39,7 +39,7 @@ local function register(spec)
 
   local plugin = M.plugins[name]
   if not plugin then
-    plugin = { name = name, src = src:match '^https?://' and src or require('helpers').gh(src), deps = {} }
+    plugin = { name = name, src = src:match '^https?://' and src or 'https://github.com/' .. src, deps = {} }
     M.plugins[name] = plugin
     order[#order + 1] = name
   end

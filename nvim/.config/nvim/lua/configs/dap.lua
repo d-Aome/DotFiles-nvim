@@ -17,7 +17,6 @@ M.core = function()
       'codelldb',
       'delve',
       'debugpy',
-      'js-debug-adapter',
     },
   }
 

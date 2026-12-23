@@ -22,7 +22,7 @@ vim.cmd.cnoreabbrev 'OS OverseerShell'
 -- Only apply to specific filetypes or your own code files
 vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'c', 'cpp', 'rust', 'go', 'python', 'lua', 'javascript', 'typescript' },
-  callback = function() vim.opt_local.formatoptions:remove { 'c', 'r', 'o' } end,
+  callback = function() vim.opt_local.formatoptions:remove { 'c', 'o' } end,
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -62,4 +62,14 @@ autocmd({ 'BufLeave', 'FocusLost', 'InsertEnter', 'CmdlineEnter' }, {
 vim.api.nvim_create_user_command('VMan', function(opts) vim.cmd('vert Man ' .. opts.args) end, {
   nargs = '*',
   complete = function(arg_lead, cmd_line) return require('man').man_complete(arg_lead, cmd_line) end,
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'make',
+  callback = function()
+    vim.opt_local.expandtab = false -- insert real <Tab> characters
+    vim.opt_local.tabstop = 4 -- how wide a tab looks
+    vim.opt_local.shiftwidth = 0 -- 0 = follow tabstop for >> and <<
+    vim.opt_local.softtabstop = 0 -- 0 = don't mix spaces in when you press <Tab>
+  end,
 })

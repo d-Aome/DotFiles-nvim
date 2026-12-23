@@ -32,8 +32,12 @@ M.setup = function()
       ---@type rustaceanvim.LoadRASettingsOpts
       default_settings = {
         ['rust-analyzer'] = {
+          cargo = {
+            targetDir = true,
+          },
+          checkOnSave = false,
           check = {
-            command = 'clippy',
+            command = 'check',
             allTargets = false,
           },
           diagnostics = {
@@ -41,9 +45,20 @@ M.setup = function()
           },
         },
       },
+      lspmux = {
+        enable = true,
+        host = '127.0.0.1',
+        port = '27631',
+      },
     },
   }
   return config
 end
 
+vim.api.nvim_create_autocmd({ 'InsertLeave', 'TextChanged' }, {
+  pattern = '*.rs',
+  callback = function()
+    if vim.bo.modified then vim.cmd 'silent! update' end
+  end,
+})
 return M

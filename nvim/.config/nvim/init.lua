@@ -1,5 +1,10 @@
 vim.g.mapleader = ' '
-vim.opt.exrc = true
+
+-- Make tools installed with cargo available, even when Neovim isn't started from a shell
+local cargo_bin = vim.fn.expand '~/.cargo/bin'
+if vim.fn.isdirectory(cargo_bin) == 1 and not string.find(vim.env.PATH, cargo_bin, 1, true) then
+  vim.env.PATH = cargo_bin .. ':' .. vim.env.PATH
+end
 
 -- Built-in plugins that are never used (oil.nvim replaces netrw)
 for _, name in ipairs {

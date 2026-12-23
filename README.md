@@ -28,8 +28,8 @@ Install these before opening Neovim.
 | `curl`, `tar`, `gzip`, `unzip` | Used by Mason and nvim-treesitter for downloads |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | Telescope grep (`<leader>fg`, `<leader>fw`) |
 | [fd](https://github.com/sharkdp/fd) | Directory picker (`<leader>fo`) and Python venv picker (`,v`). Must be called `fd` |
-| [Node.js](https://nodejs.org/) and npm | Mason uses npm for the HTML, CSS, Bash, Vue and YAML servers, prettier and eslint_d |
-| Python 3 with `pip` and `venv` | Mason uses it for basedpyright, mypy, clang-format and debugpy |
+| [Node.js](https://nodejs.org/) and npm | Builds the spell checker (fastspell.nvim). Mason also uses npm for the HTML, CSS, Bash, Vue and YAML servers, prettier and eslint_d |
+| Python 3 with `pip` and `venv` | Mason uses it for basedpyright, mypy, mbake and debugpy |
 | [Go](https://go.dev/dl/) | Mason uses it for gopls, goimports, gofumpt, golines and delve |
 | [LuaRocks](https://luarocks.org/) | Mason uses it for luacheck |
 | [Nerd Font](https://www.nerdfonts.com/) | Icons. Also select it in your terminal |
@@ -124,10 +124,10 @@ Follow step 3. Once everything works, delete the old plugins with `rm -rf ~/.loc
 
 No manual install needed.
 
-- **Language servers:** clangd, lua_ls, gopls, neocmake, html, cssls, basedpyright, ruff, bashls, vue_ls, jdtls, yamlls, arduino_language_server
-- **Formatters:** stylua, ruff, clang-format, goimports, gofumpt, golines, shfmt, prettier
-- **Linters:** luacheck, ruff, mypy, eslint_d, shellcheck
-- **Debuggers:** codelldb, delve, debugpy, js-debug-adapter
+- **Language servers:** clangd, lua_ls, gopls, html, cssls, basedpyright, ruff, bashls, vue_ls, yamlls, arduino_language_server, bacon_ls
+- **Formatters:** stylua, ruff, goimports, gofumpt, golines, shfmt, prettier
+- **Linters:** luacheck, ruff, mypy, eslint_d, shellcheck, mbake
+- **Debuggers:** codelldb, delve, debugpy
 
 ## Tools to install yourself
 
@@ -135,10 +135,11 @@ Only needed for the languages or features you use.
 
 | For | Install |
 | --- | --- |
-| Rust | [rustup](https://rustup.rs/), then `rustup component add rust-analyzer clippy` |
+| Rust | [rustup](https://rustup.rs/), then `rustup component add rust-analyzer clippy`, and `cargo install bacon lspmux`. The config connects to lspmux on `127.0.0.1:27631`, so `lspmux server` must be running |
 | JavaScript/TypeScript | TypeScript in the project, or `npm install -g typescript` |
 | JavaScript/TypeScript debugging | vscode-js-debug in your home folder, see below |
-| C/C++ projects | `cmake` (includes `ctest`) |
+| C/C++ | `clang-format` for formatting, and `cmake` (includes `ctest`) for CMake projects |
+| CMake files | [neocmakelsp](https://github.com/neocmakelsp/neocmakelsp): `cargo install neocmakelsp`, and `cmakefmt` for formatting |
 | Assembly | [asm-lsp](https://github.com/bergercookie/asm-lsp): `cargo install asm-lsp` |
 | Racket | [Racket](https://racket-lang.org/), then `raco pkg install racket-langserver` |
 | GLSL | [glsl_analyzer](https://github.com/nolanderc/glsl_analyzer): `:MasonInstall glsl_analyzer` |
@@ -150,7 +151,7 @@ Only needed for the languages or features you use.
 
 ### JavaScript/TypeScript debugging
 
-`lua/configs/dap.lua` expects `~/vscode-js-debug/out/src/vsDebugServer.js`. It does not use Mason's `js-debug-adapter`.
+`lua/configs/dap.lua` expects `~/vscode-js-debug/out/src/vsDebugServer.js`.
 
 ```bash
 git clone https://github.com/microsoft/vscode-js-debug ~/vscode-js-debug
@@ -177,7 +178,7 @@ For another board, change the `-fqbn` value in that file.
 When `CONTAINER_ID` is set, the config:
 
 - keeps a separate Mason folder, `~/.local/share/nvim/mason-<CONTAINER_ID>`
-- skips gopls, goimports, gofumpt, golines, debugpy and js-debug-adapter
+- skips gopls, goimports, gofumpt, golines and debugpy
 
 It still tries to install delve, which fails unless the container has Go.
 
@@ -212,11 +213,11 @@ Leader is `Space`.
 
 | Key | Action |
 | --- | --- |
-| `<leader>ch` | Search all mappings |
+| `<leader>fk` | Search all mappings |
 | `<leader>ra` | Rename symbol. Save other changed files with `:wa` |
 | `<leader>ff` / `<leader>fg` | Find files / grep |
 | `-` | File explorer (Oil) |
-| `<leader>a` / `<leader>he` | Harpoon: add file / open menu |
+| `<leader>nf` / `<leader>nc` | Write a doc comment for the function / class (Neogen) |
 | `<leader>gg` | Neogit |
 | `<leader>fm` | Format |
 | `<leader>ca` | Code action |
