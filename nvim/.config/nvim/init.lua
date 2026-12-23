@@ -3,7 +3,6 @@ vim.g.mapleader = ' '
 
 -- bootstrap lazy and all plugins
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-
 if not vim.uv.fs_stat(lazypath) then
   local repo = 'https://github.com/folke/lazy.nvim.git'
   vim.fn.system {
@@ -14,6 +13,12 @@ if not vim.uv.fs_stat(lazypath) then
     '--branch=stable',
     lazypath,
   }
+end
+
+local cargo_bin = vim.fn.expand '~/.cargo/bin'
+
+if vim.fn.isdirectory(cargo_bin) == 1 and not string.find(vim.env.PATH, cargo_bin, 1, true) then
+  vim.env.PATH = cargo_bin .. ':' .. vim.env.PATH
 end
 
 vim.opt.rtp:prepend(lazypath)

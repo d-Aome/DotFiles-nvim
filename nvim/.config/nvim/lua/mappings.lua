@@ -5,12 +5,11 @@ local map = vim.keymap.set
 -- ========================================================================== --
 -- This registers the group names so the menu shows "+Find", "+Git", etc.
 local wk = require 'which-key'
-local filetype = require 'vim.filetype'
+local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
 wk.add {
   { '<leader>c', group = 'Code / LSP' },
   { '<leader>f', group = 'Find (Telescope)' },
   { '<leader>g', group = 'Git' },
-  { '<leader>h', group = 'Harpoon' },
   { '<leader>n', group = 'Notes / Noice' },
   { '<leader>t', group = 'Toggle / Themes' },
   { '<leader>w', group = 'Window / WhichKey' },
@@ -20,17 +19,35 @@ wk.add {
 -- ========================================================================== --
 --                             CORE KEYBINDINGS                               --
 -- ========================================================================== --
+map('i', '<C-o>', function()
+  local pos = vim.api.nvim_win_get_cursor(0)
+  local row, col = pos[1], pos[2]
+
+  -- Move left 1 character before running the <C-o> command
+  if col > 0 then vim.api.nvim_win_set_cursor(0, { row, col - 1 }) end
+
+  -- Prompt for the Normal mode command (e.g., gUiw, x, dw)
+  -- Alternatively, return "<C-o>" and restore position via an InsertEnter autocmd
+  vim.api.nvim_create_autocmd('InsertEnter', {
+    once = true,
+    callback = function() pcall(vim.api.nvim_win_set_cursor, 0, { row, col }) end,
+  })
+
+  return '<C-o>'
+end, { expr = true, desc = 'Ctrl-O on previous char and restore cursor' })
+
+map('n', '<leader>ra', vim.lsp.buf.rename, { desc = 'LSP rename' })
 map('t', '<ESC>', '<C-\\><C-n>')
-map('n', '<leader>ch', '<cmd>NvCheatsheet<CR>', { desc = 'toggle nvcheatsheet' })
 map('c', '<ESC>', '<C-c>')
+map('n', '<Esc>', function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = 'Clear highlights + cursors' })
 -- -- File & Window Management --
-map({ 'n', 'v' }, '<leader>s', '<cmd>w<cr>', { desc = 'Save file', silent = false })
+
 map('n', '<leader>q', '<cmd>close<cr>', { desc = 'Window: Close' })
-map('n', 'Q', '<nop>', { desc = 'Disable Ex Mode' })
 
 -- -- Navigation between Buffer's --
-map('n', '<leader>nb', '<cmd>bn<CR>', { desc = 'Go to [N]ext [B]uffer' })
-map('n', '<leader>pb', '<cmd>bp<CR>', { desc = 'Go to [P]revious [B]uffer' })
 
 -- In init.lua
 map('n', '\'', '`', { desc = 'Jump to exact mark position' })
@@ -40,7 +57,6 @@ map({ 'n', 'v' }, '<C-u>', '<C-u>zz', { desc = 'Jump Up Half Page (Center)' })
 map('n', 'n', 'nzzzv', { desc = 'Next Match (Center)' })
 map('n', 'N', 'Nzzzv', { desc = 'Prev Match (Center)' })
 -- -- Line Manipulation & Yanking --
-map('n', 'Y', 'y$', { desc = 'Yank to end of line' })
 
 map('n', 'J', function()
   if vim.bo.filetype == 'rust' then
@@ -53,7 +69,6 @@ end, { desc = 'Join lines (keep cursor)' })
 map('n', '<leader>o', 'o<ESC>', { desc = 'Insert line below' })
 map('n', '<leader>O', 'O<ESC>', { desc = 'Insert line above' })
 
--- -- Visual Mode Moves (The Primeagen mappinngs) --
 map('v', '<C-j>', ':m \'>+1<CR>gv=gv', { desc = 'Move Line Down' })
 map('v', '<C-k>', ':m \'<-2<CR>gv=gv', { desc = 'Move Line Up' })
 map('v', '<', '<gv', { desc = 'Indent Left' })
@@ -68,7 +83,6 @@ map('n', '<C-l>', '<cmd>TmuxNavigateRight<cr>', { desc = 'Window: Right' })
 map('n', '<leader>\\', '<cmd>TmuxNavigatePrevious<cr>', { desc = 'Window: Previous' })
 
 -- -- Utility --
-map('n', '<leader>n', '<cmd>nohlsearch<CR>', { silent = true, desc = 'Clear highlight' })
 map('n', '<leader>/', 'gcc', { desc = 'Toggle Comment', remap = true })
 map('v', '<leader>/', 'gc', { desc = 'Toggle Comment', remap = true })
 map('n', '-', '<CMD>Oil<CR>', { desc = 'Open Parent Directory (Oil)' })
@@ -86,8 +100,7 @@ vim.keymap.set({ 'n', 'x' }, '<leader>ca', function()
     return
   end
   require('tiny-code-action').code_action()
-end, { noremap = true, silent = true })
-map('n', '<leader>ds', vim.diagnostic.setloclist, { desc = 'LSP Diagnostic Loclist' })
+end, { silent = true })
 
 -- Formatting
 map(
@@ -114,14 +127,6 @@ vim.keymap.set('n', ']t', function() require('todo-comments').jump_next() end, {
 
 vim.keymap.set('n', '[t', function() require('todo-comments').jump_prev() end, { desc = 'Previous todo comment' })
 
--- You can also specify a list of valid jump keywords
-
-vim.keymap.set(
-  'n',
-  ']t',
-  function() require('todo-comments').jump_next { keywords = { 'ERROR', 'WARNING' } } end,
-  { desc = 'Next error/warning todo comment' }
-)
 -- -- Git (Neogit) --
 map('n', '<leader>gg', function() require('neogit').open { kind = 'vsplit' } end, { desc = 'Open Neogit' })
 -- -- Themes (NvChad) --
@@ -130,16 +135,12 @@ map('n', '<leader>th', function() require('nvchad.themes').open {} end, { desc =
 -- -- Trouble --
 map('n', '<leader>xx', '<cmd>Trouble diagnostics toggle<cr>', { desc = 'Trouble: Diagnostics' })
 map('n', '<leader>xX', '<cmd>Trouble diagnostics toggle filter.buf=0<cr>', { desc = 'Trouble: Buffer Diagnostics' })
-map('n', '<leader>xs', '<cmd>Trouble symbols toggle focus=false<cr>', { desc = 'Trouble: Symbols' })
 map(
   'n',
   '<leader>xl',
   '<cmd>Trouble lsp toggle focus=false win.position=right<cr>',
   { desc = 'Trouble: LSP Definitions' }
 )
-map('n', '<leader>xL', '<cmd>Trouble loclist toggle<cr>', { desc = 'Trouble: Loclist' })
-map('n', '<leader>xq', '<cmd>Trouble qflist toggle<cr>', { desc = 'Trouble: Quickfix' })
-map('n', '<leader>xt', '<cmd>TodoQuickFix<CR>', { desc = 'Trouble: Todo\'s' })
 
 -- -- Noice --
 map('n', '<leader>nd', '<cmd>NoiceDismiss<CR>', { desc = 'Dismiss Notifications' })
@@ -151,35 +152,14 @@ map('n', '<leader>wk', function() vim.cmd('WhichKey ' .. vim.fn.input 'WhichKey:
 
 map('n', '<leader>to', '<cmd>OverseerToggle <CR>', { desc = 'Toggle Overseer Output Buffer' })
 map('n', '<leader>cd', '<cmd>Codedocs<CR>', { desc = 'Insert annotation' })
-vim.keymap.set(
-  'n',
-  '<leader>ih',
-  function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end,
-  { desc = 'Toggle Inlay Hints' }
-)
 
 -- simple keep cursor position when uppercsing or lowercaswing word
 for _, op in ipairs { 'gU', 'gu', 'g~' } do
   for _, obj in ipairs { 'iw', 'aw', 'iW', 'aW' } do
-    vim.keymap.set('n', op .. obj, 'mz' .. op .. obj .. '`z')
+    vim.keymap.set('n', op .. obj, function()
+      local pos = vim.api.nvim_win_get_cursor(0)
+      vim.cmd('normal! ' .. op .. obj)
+      vim.api.nvim_win_set_cursor(0, pos)
+    end)
   end
-end
-
--- ========================================================================== --
---                                 DiffView                                   --
--- ========================================================================== --
-
--- ========================================================================== --
---                                 HARPOON                                    --
--- ========================================================================== --
-local harpoon = require 'harpoon'
-harpoon:setup { settings = { save_on_toggle = true, sync_on_ui_close = true } }
-
--- Actions
-map('n', '<leader>a', function() harpoon:list():add() end, { desc = 'Harpoon: Add File' })
-map('n', '<leader>he', function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = 'Harpoon: Menu' })
-
--- Navigation (1-9)
-for i = 1, 9 do
-  map('n', '<leader>' .. i, function() harpoon:list():select(i) end, { desc = 'Harpoon: Go to ' .. i })
 end

@@ -36,6 +36,7 @@ lspconfig.servers = {
   'yamlls',
   'basedpyright',
   'ruff',
+  'bacon_ls',
 }
 
 -- list of servers configured with default config.
@@ -127,15 +128,17 @@ vim.lsp.config('asm_lsp', {
   root_markers = { '.git' },
 })
 -- Neocmake with formatting enabled
+
 vim.lsp.config('neocmake', {
   on_attach = on_attach,
   on_init = on_init,
   capabilities = capabilities,
 
   init_options = {
-    format = { enable = true },
+    format = { enable = false },
     lint = { enable = true },
-    scan_cmake_in_package = true,
+    scan_cmake_in_package = false,
+    semantic_token = false,
   },
 })
 
@@ -167,6 +170,25 @@ vim.lsp.config('ruff', {
   end,
 })
 
+vim.lsp.config('bacon_ls', {
+  init_options = {
+    cargo = { updateOnInsert = true },
+  },
+  on_attach = on_attach,
+  on_init = on_init,
+  capabilities = capabilities,
+  settings = {
+    bacon_ls = {
+      backend = 'bacon',
+      cargo = {
+        command = 'clippy',
+        allTargets = false,
+        noDefaultFeatures = false,
+        updateOnInsertDebounceMillis = 500,
+      },
+    },
+  },
+})
 vim.lsp.config('arduino_language_server', {
   cmd = {
     'arduino-language-server',
@@ -192,14 +214,9 @@ vim.lsp.config('arduino_language_server', {
 vim.lsp.config('yamlls', {
   settings = {
     yaml = {
-      schemaStore = { enable = true, url = 'https://schemastore.org/api/json/catalog.json' },
+      schemaStore = { enable = false, url = '' },
     },
-    schemas = {
-      ['https://schemastore.org/clangd.json'] = {
-        '.clangd',
-        'clangd/config.yaml',
-      },
-    },
+    schemas = require('schemastore').yaml.schemas(),
   },
 })
 
@@ -214,6 +231,5 @@ vim.lsp.config('taplo', {
     },
   },
 })
-
 -- servers not installed by mason (mason-lspconfig only enables what it installs)
-vim.lsp.enable { 'asm_lsp', 'racket_langserver', 'glsl_analyzer', 'arduino_language_server' }
+vim.lsp.enable { 'asm_lsp', 'racket_langserver', 'glsl_analyzer', 'arduino_language_server', 'neocmake', 'bacon_ls' }

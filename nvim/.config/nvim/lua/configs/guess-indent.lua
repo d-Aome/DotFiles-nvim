@@ -4,6 +4,7 @@ require('guess-indent').setup {
   filetype_exclude = { -- Don't run on these filetypes
     'netrw',
     'tutor',
+    'make',
   },
   buftype_exclude = {
     'help',
@@ -12,7 +13,7 @@ require('guess-indent').setup {
     'prompt',
   },
   on_tab_options = { -- A table of vim options when tabs are detected
-    ['expandtab'] = true,
+    ['expandtab'] = false,
   },
   on_space_options = { -- A table of vim options when spaces are detected
     ['expandtab'] = true,

@@ -2,7 +2,7 @@
 local lspconfig = require 'nvchad.configs.lspconfig' -- nvim 0.11
 
 -- List of servers to ignore during install
-local ignore_install = { 'rust_analyzer', 'asm_lsp', 'racket_langserver', 'glsl_analyzer' }
+local ignore_install = { 'rust_analyzer', 'asm_lsp', 'racket_langserver', 'glsl_analyzer', 'neocmake' }
 
 -- Skip Go tooling inside distrobox (no Go toolchain there)
 if vim.env.CONTAINER_ID then table.insert(ignore_install, 'gopls') end
@@ -20,7 +20,6 @@ local all_servers = {
   'clangd',
   'lua_ls',
   'gopls',
-  'neocmake',
   'html',
   'cssls',
   'basedpyright',
@@ -28,6 +27,7 @@ local all_servers = {
   'bashls',
   'vue_ls',
   'jdtls',
+  'bacon_ls',
 }
 
 for _, s in ipairs(lspconfig.servers) do

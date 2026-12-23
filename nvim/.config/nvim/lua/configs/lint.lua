@@ -9,6 +9,7 @@ lint.linters_by_ft = {
   typescriptreact = { 'eslint_d' },
   vue = { 'eslint_d' },
   sh = { 'shellcheck' },
+  make = { 'mbake' },
 }
 
 -- ========================================== --
@@ -40,7 +41,5 @@ vim.api.nvim_create_autocmd({ 'BufWritePost', 'BufReadPost', 'InsertLeave' }, {
 })
 
 vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
-  callback = function()
-    lint.try_lint()
-  end,
+  callback = function() lint.try_lint() end,
 })
