@@ -12,6 +12,10 @@ lint.linters_by_ft = {
   make = { 'mbake' },
 }
 
+-- eslint_d mixes Node's warnings into its first result, which then can't be parsed.
+-- env replaces the whole environment, so pass the current one along
+lint.linters.eslint_d.env = vim.tbl_extend('force', vim.fn.environ(), { NODE_NO_WARNINGS = '1' })
+
 -- ========================================== --
 -- 1. Lua Setup
 -- ========================================== --
