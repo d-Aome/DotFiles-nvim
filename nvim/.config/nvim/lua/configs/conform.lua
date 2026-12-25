@@ -41,7 +41,7 @@ local options = {
       command = 'cmakefmt',
       args = { '-', '--stdin-path', '$FILENAME' },
     },
-    ['clang-format'] = {
+    ['clang_format'] = {
       prepend_args = {
         '--style={ \
                 IndentWidth: 4, \
