@@ -149,6 +149,17 @@ Only needed for the languages or features you use.
 | LaTeX in Markdown | `latex2text`: `pipx install pylatexenc` |
 | Pane navigation (`<C-h/j/k/l>`) | [tmux](https://github.com/tmux/tmux) with the [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator#tmux) bindings |
 
+### JavaScript/TypeScript debugging
+
+`lua/configs/dap.lua` uses `~/vscode-js-debug/dist/src/dapDebugServer.js` if it exists, and Mason's js-debug-adapter (the same debugger, prebuilt) if not. To build your own:
+
+```bash
+git clone https://github.com/microsoft/vscode-js-debug ~/vscode-js-debug
+cd ~/vscode-js-debug
+npm install --ignore-scripts --legacy-peer-deps
+npx gulp dapDebugServer
+```
+
 ### Debugging in the browser
 
 1. Open a terminal in the folder with your `index.html` and run `live-server --no-browser`.

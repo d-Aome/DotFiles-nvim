@@ -119,15 +119,20 @@ end
 M.javascript = function()
   local dap = require 'dap'
 
+  -- Use the vscode-js-debug clone in the home folder if it is built, otherwise Mason's copy of it.
+  -- It has to be dapDebugServer.js: vsDebugServer.js is for Visual Studio and never hits breakpoints
+  local js_debug = vim.fn.expand '~/vscode-js-debug/dist/src/dapDebugServer.js'
+  local executable = { command = 'node', args = { js_debug, '${port}' } }
+  if vim.fn.filereadable(js_debug) == 0 then
+    local mason_dir = require('mason.settings').current.install_root_dir
+    executable = { command = mason_dir .. '/bin/js-debug-adapter', args = { '${port}' } }
+  end
+
   dap.adapters['pwa-node'] = {
     type = 'server',
     host = 'localhost',
     port = '${port}',
-    executable = {
-      -- Runs dapDebugServer.js. vsDebugServer.js is for Visual Studio and never hits breakpoints here
-      command = require('mason.settings').current.install_root_dir .. '/bin/js-debug-adapter',
-      args = { '${port}' },
-    },
+    executable = executable,
   }
   dap.adapters['node-terminal'] = dap.adapters['pwa-node']
   dap.adapters['pwa-chrome'] = dap.adapters['pwa-node']
