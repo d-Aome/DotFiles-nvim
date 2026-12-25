@@ -82,7 +82,7 @@ return {
     'pmizio/typescript-tools.nvim',
     ft = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
     dependencies = { 'nvim-lua/plenary.nvim', 'neovim/nvim-lspconfig' },
-    opts = {},
+    opts = function() return require 'configs.typescript' end,
   },
   {
     'nvim-java/nvim-java',
@@ -174,6 +174,16 @@ return {
       require('configs.dap').core()
       require('configs.dap').javascript()
     end,
+  },
+  {
+    -- Shows variable values next to the code while debugging. :DapVirtualTextToggle turns it off
+    'theHamsta/nvim-dap-virtual-text',
+    event = 'VeryLazy',
+    dependencies = { 'mfussenegger/nvim-dap', 'nvim-treesitter/nvim-treesitter' },
+    opts = {
+      all_references = true, -- every line that uses a variable, which also covers loop variables
+      virt_text_pos = 'eol', -- end of the line, so values don't push the code around
+    },
   },
   {
     'mfussenegger/nvim-dap-python',

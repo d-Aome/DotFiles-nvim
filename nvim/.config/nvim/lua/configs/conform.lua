@@ -80,6 +80,9 @@ local options = {
         'all',
         '--print-width',
         '120',
+        -- A project's .prettierrc wins over the options above, so ESLint and prettier agree
+        '--config-precedence',
+        'prefer-file',
       },
     },
     ['golines'] = {
