@@ -40,7 +40,6 @@ vim.lsp.config('*', {
 local default_servers = {
   'html',
   'cssls',
-  'gopls',
   'bashls',
   'zls',
   'glsl_analyzer',
@@ -65,6 +64,26 @@ vim.lsp.config('clangd', {
     '--clang-tidy',
   },
   on_init = on_init,
+})
+
+-- Go
+-- Don't set root_dir to lspconfig.util.root_pattern(): it never calls Neovim's on_dir callback, so
+-- gopls doesn't start. nvim-lspconfig already finds go.work, go.mod and .git
+vim.lsp.config('gopls', {
+  on_attach = function(client)
+    -- conform formats Go
+    client.server_capabilities.documentFormattingProvider = false
+    client.server_capabilities.documentRangeFormattingProvider = false
+  end,
+  on_init = on_init,
+  settings = {
+    gopls = {
+      analyses = { unusedparams = true },
+      completeUnimported = true,
+      usePlaceholders = true,
+      staticcheck = true,
+    },
+  },
 })
 
 -- Lua
