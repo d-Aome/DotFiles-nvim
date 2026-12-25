@@ -13,10 +13,12 @@ M.core = function()
     ensure_installed = vim.env.CONTAINER_ID and {
       'codelldb',
       'delve',
+      'js',
     } or {
       'codelldb',
       'delve',
       'debugpy',
+      'js',
     },
   }
 
@@ -97,6 +99,23 @@ end
 -- ========================================== --
 -- 4. JavaScript / TypeScript Setup
 -- ========================================== --
+
+-- Asks for the page to debug. Suggests the first live server port that is in use:
+-- 5500 (VS Code's Live Server, live-server.nvim), then 8080 (live-server from npm)
+local function live_server_url()
+  local port = 8080
+  for _, candidate in ipairs { 5500, 8080 } do
+    local ok, channel = pcall(vim.fn.sockconnect, 'tcp', 'localhost:' .. candidate)
+    if ok and channel > 0 then
+      vim.fn.chanclose(channel)
+      port = candidate
+      break
+    end
+  end
+  local url = vim.fn.input('Live server URL: ', 'http://localhost:' .. port)
+  return url ~= '' and url or require('dap').ABORT
+end
+
 M.javascript = function()
   local dap = require 'dap'
 
@@ -105,14 +124,25 @@ M.javascript = function()
     host = 'localhost',
     port = '${port}',
     executable = {
-      command = 'node',
-      args = {
-        os.getenv 'HOME' .. '/vscode-js-debug/out/src/vsDebugServer.js',
-        '${port}',
-      },
+      -- Runs dapDebugServer.js. vsDebugServer.js is for Visual Studio and never hits breakpoints here
+      command = require('mason.settings').current.install_root_dir .. '/bin/js-debug-adapter',
+      args = { '${port}' },
     },
   }
   dap.adapters['node-terminal'] = dap.adapters['pwa-node']
+  dap.adapters['pwa-chrome'] = dap.adapters['pwa-node']
+
+  -- Start the live server first, and open Neovim in the folder it serves
+  local live_server = {
+    type = 'pwa-chrome',
+    request = 'launch',
+    name = 'Browser: Live server (Chrome)',
+    url = live_server_url,
+    webRoot = '${workspaceFolder}',
+    sourceMaps = true,
+    skipFiles = { '<node_internals>/**', '**/node_modules/**' },
+  }
+  dap.configurations.html = { live_server }
 
   local js_based_languages = { 'typescript', 'javascript', 'typescriptreact', 'javascriptreact' }
   for _, language in ipairs(js_based_languages) do
@@ -144,6 +174,7 @@ M.javascript = function()
         processId = require('dap.utils').pick_process,
         cwd = vim.fn.getcwd(),
       },
+      live_server,
     }
 
     if language == 'typescript' or language == 'typescriptreact' then

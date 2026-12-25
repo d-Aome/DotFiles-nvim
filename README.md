@@ -127,7 +127,7 @@ No manual install needed.
 - **Language servers:** clangd, lua_ls, gopls, html, cssls, basedpyright, ruff, bashls, vue_ls, yamlls, arduino_language_server, bacon_ls
 - **Formatters:** stylua, ruff, goimports, gofumpt, golines, shfmt, prettier
 - **Linters:** luacheck, ruff, mypy, eslint_d, shellcheck, mbake
-- **Debuggers:** codelldb, delve, debugpy
+- **Debuggers:** codelldb, delve, debugpy, js-debug-adapter
 
 ## Tools to install yourself
 
@@ -136,8 +136,8 @@ Only needed for the languages or features you use.
 | For | Install |
 | --- | --- |
 | Rust | [rustup](https://rustup.rs/), then `rustup component add rust-analyzer clippy`, and `cargo install lspmux`. The config connects to lspmux on `127.0.0.1:27631`, so `lspmux server` must be running |
-| JavaScript/TypeScript | TypeScript in the project, or `npm install -g typescript` |
-| JavaScript/TypeScript debugging | vscode-js-debug in your home folder, see below |
+| JavaScript/TypeScript | TypeScript 6 or older in the project, or `npm install -g typescript@6`. TypeScript 7 has no `tsserver.js`, which typescript-tools needs |
+| Debugging in the browser | Chrome, and a live server such as `npm install -g live-server`, see below |
 | C/C++ | `clang-format` for formatting, and `cmake` (includes `ctest`) for CMake projects |
 | CMake files | [neocmakelsp](https://github.com/neocmakelsp/neocmakelsp): `cargo install neocmakelsp`, and `cmakefmt` for formatting |
 | Assembly | [asm-lsp](https://github.com/bergercookie/asm-lsp): `cargo install asm-lsp` |
@@ -149,17 +149,12 @@ Only needed for the languages or features you use.
 | LaTeX in Markdown | `latex2text`: `pipx install pylatexenc` |
 | Pane navigation (`<C-h/j/k/l>`) | [tmux](https://github.com/tmux/tmux) with the [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator#tmux) bindings |
 
-### JavaScript/TypeScript debugging
+### Debugging in the browser
 
-`lua/configs/dap.lua` expects `~/vscode-js-debug/out/src/vsDebugServer.js`.
-
-```bash
-git clone https://github.com/microsoft/vscode-js-debug ~/vscode-js-debug
-cd ~/vscode-js-debug
-npm install --legacy-peer-deps
-npx gulp vsDebugServerBundle
-mv dist out
-```
+1. Open a terminal in the folder with your `index.html` and run `live-server --no-browser`.
+2. Open Neovim in that same folder, so breakpoints match the files being served.
+3. Set a breakpoint, press `<F5>` and pick **Browser: Live server (Chrome)**.
+4. Check the URL and press Enter. It suggests port 5500 or 8080, whichever is in use.
 
 ### Arduino
 
