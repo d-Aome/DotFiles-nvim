@@ -142,6 +142,10 @@
       "rev": "e5a14a9dbbf8ffe53b590adcc097a8e7f3dd4d60",
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
+    "nvim-dap-virtual-text": {
+      "rev": "fbdb48c2ed45f4a8293d0d483f7730d24467ccb6",
+      "src": "https://github.com/theHamsta/nvim-dap-virtual-text"
+    },
     "nvim-early-retirement": {
       "rev": "d73ddf7b8b776aa917947142873a05f733103757",
       "src": "https://github.com/chrisgrieser/nvim-early-retirement"
