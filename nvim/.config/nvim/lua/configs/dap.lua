@@ -63,6 +63,9 @@ M.core = function()
   dap.configurations.cpp = cpp_config
   dap.configurations.c = cpp_config
   dap.configurations.rust = cpp_config
+
+  -- Only codelldb: the JavaScript debugger also uses dap-src:// buffers, but for real code
+  dap.defaults.codelldb.switchbuf = require('configs.dap-asm').jump
 end
 
 -- ========================================== --
