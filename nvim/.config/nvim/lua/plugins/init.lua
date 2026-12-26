@@ -79,10 +79,11 @@ return {
   },
   { 'saecki/crates.nvim', ft = 'toml', config = function() require 'configs.crates' end },
   {
+    -- TypeScript 6 and older. configs/lspconfig.lua sets up tsc for TypeScript 7
     'pmizio/typescript-tools.nvim',
     ft = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
     dependencies = { 'nvim-lua/plenary.nvim', 'neovim/nvim-lspconfig' },
-    opts = function() return require 'configs.typescript' end,
+    opts = function() return require('configs.typescript').tools end,
   },
   {
     'nvim-java/nvim-java',

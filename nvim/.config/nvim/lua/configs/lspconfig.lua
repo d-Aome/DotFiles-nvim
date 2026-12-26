@@ -204,6 +204,10 @@ vim.lsp.config('taplo', {
   },
 })
 
+-- TypeScript 7 and newer. Only starts in projects that use it, typescript-tools handles the rest
+vim.lsp.config('tsc', require('configs.typescript').native)
+vim.lsp.enable 'tsc'
+
 -- mason-lspconfig enables the servers that Mason installs.
 -- These come from elsewhere, so enable the ones that are actually on this machine.
 for server, command in pairs {
