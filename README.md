@@ -136,7 +136,7 @@ Only needed for the languages or features you use.
 | For | Install |
 | --- | --- |
 | Rust | [rustup](https://rustup.rs/), then `rustup component add rust-analyzer clippy`, and `cargo install lspmux`. The config connects to lspmux on `127.0.0.1:27631`, so `lspmux server` must be running |
-| JavaScript/TypeScript | TypeScript 6 or older in the project, or `npm install -g typescript@6`. TypeScript 7 has no `tsserver.js`, which typescript-tools needs |
+| JavaScript/TypeScript | TypeScript in the project, any version: 7 and newer use its built-in language server (`tsc --lsp`), 6 and older use typescript-tools. For files outside such a project, `npm install -g typescript` |
 | Debugging in the browser | Chrome, and a live server such as `npm install -g live-server`, see below |
 | C/C++ | `clang-format` for formatting, and `cmake` (includes `ctest`) for CMake projects |
 | CMake files | [neocmakelsp](https://github.com/neocmakelsp/neocmakelsp): `cargo install neocmakelsp`, and `cmakefmt` for formatting |

@@ -36,9 +36,9 @@ for i = #all_servers, 1, -1 do
   if table_contains(ignore_install, all_servers[i]) then table.remove(all_servers, i) end
 end
 
--- Never enable these, even if Mason has them installed. typescript-tools and eslint_d already do
--- their job, so everything would show up twice
-local exclude_enable = { 'ts_ls', 'vtsls', 'eslint' }
+-- Never enable these, even if Mason has them installed. typescript-tools, tsc and eslint_d already
+-- do their job, so everything would show up twice
+local exclude_enable = { 'ts_ls', 'vtsls', 'tsgo', 'eslint' }
 if not has_go then table.insert(exclude_enable, 'gopls') end
 
 require('mason-lspconfig').setup {
