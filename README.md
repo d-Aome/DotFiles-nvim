@@ -124,7 +124,7 @@ Follow step 3. Once everything works, delete the old plugins with `rm -rf ~/.loc
 
 No manual install needed.
 
-- **Language servers:** clangd, lua_ls, gopls, html, cssls, basedpyright, ruff, bashls, vue_ls, yamlls, arduino_language_server, bacon_ls
+- **Language servers:** clangd, lua_ls, gopls, html, cssls, basedpyright, ruff, bashls, vue_ls, yamlls, tombi, arduino_language_server, bacon_ls
 - **Formatters:** stylua, ruff, goimports, gofumpt, golines, shfmt, prettier
 - **Linters:** luacheck, ruff, mypy, eslint_d, shellcheck, mbake
 - **Debuggers:** codelldb, delve, debugpy, js-debug-adapter
@@ -144,7 +144,6 @@ Only needed for the languages or features you use.
 | Racket | [Racket](https://racket-lang.org/), then `raco pkg install racket-langserver` |
 | GLSL | [glsl_analyzer](https://github.com/nolanderc/glsl_analyzer): `:MasonInstall glsl_analyzer` |
 | Zig | [Zig](https://ziglang.org/download/), then `:MasonInstall zls` |
-| TOML | `:MasonInstall taplo` |
 | Arduino | [arduino-cli](https://arduino.github.io/arduino-cli/) and clangd at `/usr/bin/clangd`, see below |
 | LaTeX in Markdown | `latex2text`: `pipx install pylatexenc` |
 | Pane navigation (`<C-h/j/k/l>`) | [tmux](https://github.com/tmux/tmux) with the [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator#tmux) bindings |

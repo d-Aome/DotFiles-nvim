@@ -29,6 +29,7 @@ local all_servers = {
   'bacon_ls',
   'arduino_language_server',
   'yamlls',
+  'tombi',
 }
 
 -- Drop ignored servers from the list
@@ -37,8 +38,8 @@ for i = #all_servers, 1, -1 do
 end
 
 -- Never enable these, even if Mason has them installed. typescript-tools, tsc and eslint_d already
--- do their job, so everything would show up twice
-local exclude_enable = { 'ts_ls', 'vtsls', 'tsgo', 'eslint' }
+-- do their job, and tombi replaces taplo, so everything would show up twice
+local exclude_enable = { 'ts_ls', 'vtsls', 'tsgo', 'eslint', 'taplo' }
 if not has_go then table.insert(exclude_enable, 'gopls') end
 
 require('mason-lspconfig').setup {
