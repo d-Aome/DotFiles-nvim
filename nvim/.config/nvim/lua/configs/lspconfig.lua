@@ -43,7 +43,9 @@ local default_servers = {
   'bashls',
   'zls',
   'glsl_analyzer',
-  'taplo',
+  -- TOML. Finds SchemaStore schemas by filename. To pick one yourself, start the file with this line
+  -- and a blank line after it: #:schema https://www.schemastore.org/pyproject.json
+  'tombi',
 }
 
 -- lsps with default config
@@ -192,21 +194,6 @@ vim.lsp.config('yamlls', {
   },
 })
 
--- Any TOML file can pick its own schema with a first line like this, which wins over everything here:
---   #:schema https://www.schemastore.org/pyproject.json
-vim.lsp.config('taplo', {
-  settings = {
-    evenBetterToml = {
-      schema = {
-        -- Filename regex to schema URL, for files without a #:schema line
-        associations = {
-          ['pyproject\\.toml$'] = 'https://www.schemastore.org/pyproject.json',
-        },
-      },
-    },
-  },
-})
-
 -- TypeScript 7 and newer. Only starts in projects that use it, typescript-tools handles the rest
 vim.lsp.config('tsc', require('configs.typescript').native)
 vim.lsp.enable 'tsc'
@@ -219,7 +206,6 @@ for server, command in pairs {
   glsl_analyzer = 'glsl_analyzer',
   arduino_language_server = 'arduino-language-server',
   zls = 'zls',
-  taplo = 'taplo',
   neocmake = 'neocmakelsp',
   bacon_ls = 'bacon-ls',
 } do
