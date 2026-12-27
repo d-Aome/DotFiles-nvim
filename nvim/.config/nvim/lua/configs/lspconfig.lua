@@ -192,12 +192,15 @@ vim.lsp.config('yamlls', {
   },
 })
 
+-- Any TOML file can pick its own schema with a first line like this, which wins over everything here:
+--   #:schema https://www.schemastore.org/pyproject.json
 vim.lsp.config('taplo', {
   settings = {
-    eventBetterToml = {
+    evenBetterToml = {
       schema = {
+        -- Filename regex to schema URL, for files without a #:schema line
         associations = {
-          ['pyproject\\.toml$'] = 'Pyproject',
+          ['pyproject\\.toml$'] = 'https://www.schemastore.org/pyproject.json',
         },
       },
     },
