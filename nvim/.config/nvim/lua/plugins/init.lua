@@ -233,7 +233,7 @@ return {
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     config = function()
       require('oil').setup(require 'configs.oil')
-      require('pack').load 'oil-git.nvim'
+      require('pack').load 'oil-git-status.nvim'
     end,
     init = function()
       -- Oil replaces netrw, so load it when Neovim opens a directory (nvim .)
@@ -249,7 +249,8 @@ return {
       })
     end,
   },
-  { 'benomahony/oil-git.nvim' },
+  -- Runs git in the background. oil-git.nvim blocked on `git status` for every typed character
+  { 'refractalize/oil-git-status.nvim', main = 'oil-git-status', opts = {} },
   {
     'chentoast/marks.nvim',
     event = 'VeryLazy',

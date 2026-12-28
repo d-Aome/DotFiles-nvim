@@ -18,7 +18,7 @@ return {
     -- Window-local options to use for oil buffers
     win_options = {
         wrap = false,
-        signcolumn = 'no',
+        signcolumn = 'yes:2', -- oil-git-status.nvim needs two sign columns
         cursorcolumn = false,
         foldcolumn = '0',
         spell = false,

@@ -184,9 +184,9 @@
       "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
-    "oil-git.nvim": {
-      "rev": "95b0d83f70e5e3e889f4d2f8b70eba5185ff67b6",
-      "src": "https://github.com/benomahony/oil-git.nvim"
+    "oil-git-status.nvim": {
+      "rev": "a3e2ccb00cb8822115e28a9a1791eda051d940c9",
+      "src": "https://github.com/refractalize/oil-git-status.nvim"
     },
     "oil.nvim": {
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
